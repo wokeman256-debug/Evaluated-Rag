@@ -1,0 +1,162 @@
+[
+  {
+    "id": "Q001",
+    "question": "What is the title and release version of the document?",
+    "expected_answer": "The document is titled Python Tutorial, Release 3.7.0.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [1],
+    "answerable": true
+  },
+  {
+    "id": "Q002",
+    "question": "Who is credited as the author or development team of the tutorial?",
+    "expected_answer": "Guido van Rossum and the Python development team are credited.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [1],
+    "answerable": true
+  },
+  {
+    "id": "Q003",
+    "question": "What information does the document provide about an unrelated topic?",
+    "expected_answer": "",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [],
+    "answerable": false
+  },
+  {
+    "id": "Q004",
+    "question": "How does the introduction characterize Python as a programming language?",
+    "expected_answer": "It describes Python as easy to learn and powerful, with efficient high-level data structures and a simple but effective approach to object-oriented programming.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [7],
+    "answerable": true
+  },
+  {
+    "id": "Q005",
+    "question": "According to the introduction, what kinds of development is Python especially suitable for?",
+    "expected_answer": "The introduction says Python is ideal for scripting and rapid application development in many areas on most platforms.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [7],
+    "answerable": true
+  },
+  {
+    "id": "Q006",
+    "question": "Name two example tasks that the tutorial says someone might want to automate with Python.",
+    "expected_answer": "Examples include performing search-and-replace across many text files and renaming or rearranging many photo files. Other examples given include creating a small custom database, a specialized GUI application, or a simple game.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [9],
+    "answerable": true
+  },
+  {
+    "id": "Q007",
+    "question": "Why does the tutorial say Python can save development time compared with compiled languages?",
+    "expected_answer": "Python is interpreted, so program development does not require a compilation and linking cycle; the interpreter can also be used interactively to experiment and test functions.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [9],
+    "answerable": true
+  },
+  {
+    "id": "Q008",
+    "question": "What is the origin of the name Python according to the tutorial?",
+    "expected_answer": "The name comes from the BBC show Monty Python's Flying Circus and is not related to reptiles.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [10],
+    "answerable": true
+  },
+  {
+    "id": "Q009",
+    "question": "What command does the tutorial show for starting the Python 3.7 interpreter from a Unix shell?",
+    "expected_answer": "The tutorial shows the command `python3.7`.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [11],
+    "answerable": true
+  },
+  {
+    "id": "Q010",
+    "question": "What does the tutorial say happens when a script name and additional arguments are passed to the interpreter?",
+    "expected_answer": "The script name and additional arguments are turned into a list of strings and assigned to `sys.argv` in the `sys` module.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [12],
+    "answerable": true
+  },
+  {
+    "id": "Q011",
+    "question": "Which character starts a Python comment, and where does that comment extend?",
+    "expected_answer": "The hash character (`#`) starts a comment, and the comment extends to the end of the physical line.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [15],
+    "answerable": true
+  },
+  {
+    "id": "Q012",
+    "question": "What is the difference between `/`, `//`, and `%` in the tutorial's arithmetic examples?",
+    "expected_answer": "`/` performs division and returns a float; `//` performs floor division and discards the fractional part; `%` returns the remainder.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [16],
+    "answerable": true
+  },
+  {
+    "id": "Q013",
+    "question": "How can a string be written using quote characters, and how can a quote inside it be escaped?",
+    "expected_answer": "A string can be enclosed in single quotes or double quotes. A backslash can be used to escape a quote character.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [17],
+    "answerable": true
+  },
+  {
+    "id": "Q014",
+    "question": "Are Python strings mutable according to the tutorial?",
+    "expected_answer": "No. Python strings are immutable, so assigning to an indexed position in a string raises a TypeError.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [20],
+    "answerable": true
+  },
+  {
+    "id": "Q015",
+    "question": "What does the `while` loop do in the Fibonacci example, and what sequence is printed for values below 10?",
+    "expected_answer": "The loop continues while `a < 10`, printing the current value and then updating the pair to the next Fibonacci values. It prints 0, 1, 1, 2, 3, 5, 8.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [22],
+    "answerable": true
+  },
+  {
+    "id": "Q016",
+    "question": "How does a Python `for` statement iterate over a sequence, according to the tutorial?",
+    "expected_answer": "It iterates over the items of a sequence, such as a list or string, in the order in which they appear.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [25],
+    "answerable": true
+  },
+  {
+    "id": "Q017",
+    "question": "What values are produced by `range(5)` in the tutorial's example?",
+    "expected_answer": "It produces the values 0, 1, 2, 3, and 4; the end point 5 is not included.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [26],
+    "answerable": true
+  },
+  {
+    "id": "Q018",
+    "question": "What is the purpose of the `pass` statement?",
+    "expected_answer": "The `pass` statement does nothing. It can be used where a statement is syntactically required but no action is needed, such as a placeholder while developing code.",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [28],
+    "answerable": true
+  },
+  {
+    "id": "Q019",
+    "question": "What is the current price of Bitcoin?",
+    "expected_answer": "",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [],
+    "answerable": false
+  },
+  {
+    "id": "Q020",
+    "question": "Which JavaScript frontend framework does the document recommend for building web applications?",
+    "expected_answer": "",
+    "source": "Python_tutorial.pdf",
+    "expected_pages": [],
+    "answerable": false
+  }
+]
