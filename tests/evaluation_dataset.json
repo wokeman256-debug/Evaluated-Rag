@@ -15,17 +15,14 @@
     "expected_pages": [1],
     "answerable": true
   },
-    {
+  {
     "id": "Q003",
     "question": "What date is shown on the title page of the tutorial?",
     "expected_answer": "September 02, 2018.",
     "source": "Python_tutorial.pdf",
-    "expected_pages": [
-      1
-    ],
+    "expected_pages": [1],
     "answerable": true
-  
-  
+  },
   {
     "id": "Q004",
     "question": "How does the introduction characterize Python as a programming language?",
@@ -111,9 +108,7 @@
     "question": "Are Python strings mutable according to the tutorial?",
     "expected_answer": "No. Python strings are immutable, so assigning to an indexed position in a string raises a TypeError.",
     "source": "Python_tutorial.pdf",
-    "expected_pages": [
-      20
-    ],
+    "expected_pages": [20],
     "answerable": true
   },
   {
