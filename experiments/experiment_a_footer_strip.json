@@ -1,0 +1,12 @@
+{
+  "experiment": "A - Footer stripping",
+  "config": {
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "footer_stripped": true
+  },
+  "page_20_rank": 5,
+  "page_20_distance": 0.9967,
+  "baseline_rank": 12,
+  "baseline_distance": 1.0115
+}

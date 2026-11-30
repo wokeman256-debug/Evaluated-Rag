@@ -23,7 +23,7 @@ def run_evaluation():
         
         # Get the answer from your RAG pipeline
         # We suppress the verbose print from generation.py by just grabbing the return value
-        predicted_answer = generate_answer(question)
+        predicted_answer = generate_answer(question)["answer"]
         
         # Simple string matching for a baseline evaluation
         # (In Phase 07, we'll use DeepEval for semantic matching)
@@ -37,7 +37,7 @@ def run_evaluation():
             if expected.lower() in predicted_answer.lower() or predicted_answer.lower() in expected.lower():
 
 
-                
+
                 correct += 1
                 print("✅ Correct answer.")
             else:

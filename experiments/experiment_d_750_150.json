@@ -1,0 +1,352 @@
+{
+  "experiment": "D - 750/150 chunks + footer strip",
+  "config": {
+    "chunk_size": 750,
+    "chunk_overlap": 150,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "top_k": 3,
+    "footer_stripped": true
+  },
+  "query": "Are Python strings mutable according to the tutorial?",
+  "total_chunks": 565,
+  "immutable_chunk_rank": 18,
+  "immutable_chunk_distance": 1.075,
+  "immutable_chunk_preview": "However, out of range slice indexes are handled gracefully when used for slicing:\n>>> word[4:42]\n'on'\n>>> word[42:]\n''\nPython strings cannot be changed \u2014 they are immutable. Therefore, assigning to an",
+  "top_5": [
+    {
+      "rank": 1,
+      "page": 14,
+      "distance": 0.9218,
+      "has_immutable": false
+    },
+    {
+      "rank": 2,
+      "page": 20,
+      "distance": 0.931,
+      "has_immutable": false
+    },
+    {
+      "rank": 3,
+      "page": 12,
+      "distance": 0.9529,
+      "has_immutable": false
+    },
+    {
+      "rank": 4,
+      "page": 60,
+      "distance": 0.9555,
+      "has_immutable": false
+    },
+    {
+      "rank": 5,
+      "page": 10,
+      "distance": 0.9853,
+      "has_immutable": false
+    }
+  ],
+  "hit_at_5": {
+    "hits": 15,
+    "total": 18,
+    "percent": 83.3
+  },
+  "focus_questions": [
+    {
+      "id": "Q001",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        134,
+        138,
+        143,
+        145,
+        152
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q008",
+      "expected_pages": [
+        10
+      ],
+      "retrieved_pages": [
+        1,
+        7,
+        11,
+        24
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q012",
+      "expected_pages": [
+        16
+      ],
+      "retrieved_pages": [
+        10,
+        15,
+        16,
+        62,
+        123
+      ],
+      "hit": true
+    }
+  ],
+  "per_question": [
+    {
+      "id": "Q001",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        134,
+        138,
+        143,
+        145,
+        152
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q002",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1,
+        10,
+        142,
+        143,
+        146
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q003",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1,
+        10,
+        88,
+        92,
+        146
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q004",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        9,
+        24,
+        107,
+        124
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q005",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        9,
+        10,
+        24,
+        107
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q006",
+      "expected_pages": [
+        9
+      ],
+      "retrieved_pages": [
+        10,
+        14,
+        24,
+        107
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q007",
+      "expected_pages": [
+        9
+      ],
+      "retrieved_pages": [
+        9,
+        121,
+        125,
+        131
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q008",
+      "expected_pages": [
+        10
+      ],
+      "retrieved_pages": [
+        1,
+        7,
+        11,
+        24
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q009",
+      "expected_pages": [
+        11
+      ],
+      "retrieved_pages": [
+        11,
+        12,
+        103,
+        119
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q010",
+      "expected_pages": [
+        12
+      ],
+      "retrieved_pages": [
+        11,
+        12,
+        14,
+        120
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q011",
+      "expected_pages": [
+        15
+      ],
+      "retrieved_pages": [
+        12,
+        15,
+        18
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q012",
+      "expected_pages": [
+        16
+      ],
+      "retrieved_pages": [
+        10,
+        15,
+        16,
+        62,
+        123
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q013",
+      "expected_pages": [
+        17
+      ],
+      "retrieved_pages": [
+        17,
+        130
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q014",
+      "expected_pages": [
+        20
+      ],
+      "retrieved_pages": [
+        10,
+        12,
+        14,
+        20,
+        60
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q015",
+      "expected_pages": [
+        22
+      ],
+      "retrieved_pages": [
+        22,
+        27,
+        28,
+        29
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q016",
+      "expected_pages": [
+        25
+      ],
+      "retrieved_pages": [
+        22,
+        25,
+        27,
+        85,
+        125
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q017",
+      "expected_pages": [
+        26
+      ],
+      "retrieved_pages": [
+        15,
+        26,
+        27,
+        33,
+        100
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q018",
+      "expected_pages": [
+        28
+      ],
+      "retrieved_pages": [
+        28,
+        29,
+        30,
+        120
+      ],
+      "hit": true
+    }
+  ],
+  "comparison": {
+    "baseline": {
+      "immutable_rank": 12,
+      "immutable_distance": 1.0115
+    },
+    "experiment_a_1000_200": {
+      "immutable_rank": 5,
+      "immutable_distance": 0.9967
+    },
+    "experiment_b_500_100": {
+      "immutable_rank": 26,
+      "immutable_distance": 1.0993,
+      "hit_at_5": 83.3
+    }
+  }
+}

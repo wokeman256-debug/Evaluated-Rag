@@ -1,12 +1,9 @@
+import re
 from pathlib import Path
 from pypdf import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# Use this path if you left the file where it is in the screenshot:
-PDF_PATH = Path("tests/data/Python_tutorial.pdf")  
-
-# If you moved it into the data folder using the mv command above, 
-# change the line above to: PDF_PATH = Path("tests/data/sample.pdf")
+PDF_PATH = Path("tests/data/Python_tutorial.pdf")
 
 def load_pdf(pdf_path: Path) -> list[dict]:
     if not pdf_path.exists():
@@ -15,20 +12,23 @@ def load_pdf(pdf_path: Path) -> list[dict]:
     reader = PdfReader(str(pdf_path))
     docs = []
     
-    # CHANGED HERE: Added start=1 to make page numbers 1-based
-    for page_num, page in enumerate(reader.pages, start=1): 
+    for page_num, page in enumerate(reader.pages, start=1):
         text = page.extract_text() or ""
+        
+        # Experiment A: strip the repeated footer
+        text = re.sub(r'Python Tutorial, Release 3\.7\.0\s*', '', text)
+        
         if text.strip():
             docs.append({
                 "text": text,
                 "source": str(pdf_path),
-                "page": page_num, # Now matches physical page numbers
+                "page": page_num,
             })
     return docs
 
 splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1000,
-    chunk_overlap=200,
+    chunk_size=750,
+    chunk_overlap=150,
     separators=["\n\n", "\n", ". ", " ", ""],
 )
 

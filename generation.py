@@ -1,7 +1,7 @@
 from ollama import chat
 from retrieval import search_pdf, model, collection
 
-def generate_answer(question: str, top_k: int = 3):
+def generate_answer(question: str, top_k: int = 3) -> dict:
     # 1. Embed the question and search ChromaDB
     question_embedding = model.encode(question).tolist()
     results = collection.query(
@@ -27,26 +27,23 @@ Question: {question}
 Answer:"""
 
     # 3. Call the local Ollama model
-    print("\n🤖 Generating answer...")
     response = chat(
-        model='qwen3.5:4b', # Using the model you tested earlier
+        model='qwen3.5:4b',
         messages=[{'role': 'user', 'content': prompt}]
     )
     
     answer = response.message.content
     
-    # 4. Print the result with sources
-    print("\n" + "="*50)
-    print(f"❓ Question: {question}")
-    print(f"💡 Answer: {answer}")
-    print("="*50)
-    print("📚 Sources:")
-    for meta in metadatas:
-        print(f" - Page {meta['page']}")
-        
-    return answer
+    # 4. Return the answer, sources, and context
+    return {
+        "answer": answer,
+        "sources": [meta['page'] for meta in metadatas],
+        "context": context_chunks
+    }
 
 if __name__ == "__main__":
-    # Test with a question from the evaluation dataset
     test_question = "Why does the tutorial say Python can save development time compared with compiled languages?"
-    generate_answer(test_question)
+    result = generate_answer(test_question)
+    print(f"Question: {test_question}")
+    print(f"Answer: {result['answer']}")
+    print(f"Sources: {result['sources']}")

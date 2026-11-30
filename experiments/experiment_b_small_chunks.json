@@ -1,0 +1,286 @@
+{
+  "experiment": "B - Small chunks (500/100) + footer strip",
+  "config": {
+    "chunk_size": 500,
+    "chunk_overlap": 100,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "top_k": 3,
+    "footer_stripped": true
+  },
+  "query": "Are Python strings mutable according to the tutorial?",
+  "baseline_rank": 12,
+  "baseline_distance": 1.0115,
+  "experiment_a_rank": 5,
+  "experiment_a_distance": 0.9967,
+  "page_20_rank": 26,
+  "page_20_distance": 1.0993,
+  "page_20_answer_intact": true,
+  "top_5": [
+    {
+      "rank": 1,
+      "page": 20,
+      "distance": 0.9148
+    },
+    {
+      "rank": 2,
+      "page": 14,
+      "distance": 0.9218
+    },
+    {
+      "rank": 3,
+      "page": 18,
+      "distance": 0.9275
+    },
+    {
+      "rank": 4,
+      "page": 75,
+      "distance": 0.9797
+    },
+    {
+      "rank": 5,
+      "page": 60,
+      "distance": 0.9995
+    }
+  ],
+  "hit_at_5": {
+    "hits": 15,
+    "total": 18,
+    "percent": 83.3
+  },
+  "per_question": [
+    {
+      "id": "Q001",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        134,
+        138,
+        143,
+        148,
+        152
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q002",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1,
+        135,
+        138,
+        146,
+        148
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q003",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1,
+        34,
+        91,
+        146,
+        148
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q004",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        9,
+        24,
+        135
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q005",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        9
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q006",
+      "expected_pages": [
+        9
+      ],
+      "retrieved_pages": [
+        9,
+        14,
+        24,
+        107
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q007",
+      "expected_pages": [
+        9
+      ],
+      "retrieved_pages": [
+        9,
+        52,
+        124,
+        125
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q008",
+      "expected_pages": [
+        10
+      ],
+      "retrieved_pages": [
+        1,
+        7,
+        9,
+        119,
+        135
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q009",
+      "expected_pages": [
+        11
+      ],
+      "retrieved_pages": [
+        11,
+        12,
+        119,
+        124
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q010",
+      "expected_pages": [
+        12
+      ],
+      "retrieved_pages": [
+        11,
+        12,
+        76,
+        120
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q011",
+      "expected_pages": [
+        15
+      ],
+      "retrieved_pages": [
+        12,
+        15,
+        18,
+        117
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q012",
+      "expected_pages": [
+        16
+      ],
+      "retrieved_pages": [
+        15,
+        17,
+        22,
+        62,
+        123
+      ],
+      "hit": false
+    },
+    {
+      "id": "Q013",
+      "expected_pages": [
+        17
+      ],
+      "retrieved_pages": [
+        17,
+        130
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q014",
+      "expected_pages": [
+        20
+      ],
+      "retrieved_pages": [
+        14,
+        18,
+        20,
+        60,
+        75
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q015",
+      "expected_pages": [
+        22
+      ],
+      "retrieved_pages": [
+        22,
+        27,
+        29
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q016",
+      "expected_pages": [
+        25
+      ],
+      "retrieved_pages": [
+        25,
+        27,
+        85,
+        125
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q017",
+      "expected_pages": [
+        26
+      ],
+      "retrieved_pages": [
+        15,
+        26,
+        27
+      ],
+      "hit": true
+    },
+    {
+      "id": "Q018",
+      "expected_pages": [
+        28
+      ],
+      "retrieved_pages": [
+        28,
+        31,
+        32,
+        80
+      ],
+      "hit": true
+    }
+  ]
+}
