@@ -55,14 +55,14 @@ def run_evaluation():
         print("-" * 40)
     
     config = {
-        "embedding_model": "BAAI/bge-small-en-v1.5",
-        "chunk_size": 750,
-        "chunk_overlap": 150,
-        "top_k": 3,
-        "footer_stripped": True,
-        "llm_model": "qwen3.5:4b",
-        "num_questions": total
-    }
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunk_size": 750,
+    "chunk_overlap": 150,
+    "top_k": 3,  # ← BUG: this is hardcoded, should be 5
+    "footer_stripped": True,
+    "llm_model": "qwen3.5:4b",
+    "num_questions": total
+}
     
     output = {
         "config": config,
