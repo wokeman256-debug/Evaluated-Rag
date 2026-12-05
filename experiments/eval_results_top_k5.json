@@ -1,0 +1,495 @@
+{
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunk_size": 750,
+    "chunk_overlap": 150,
+    "top_k": 3,
+    "footer_stripped": true,
+    "llm_model": "qwen3.5:4b",
+    "num_questions": 20
+  },
+  "summary": {
+    "answerable_correct": 1,
+    "answerable_total": 18,
+    "unanswerable_correct": 2,
+    "unanswerable_total": 2
+  },
+  "results": [
+    {
+      "id": "Q001",
+      "question": "What is the title and release version of the document?",
+      "expected_answer": "The document is titled Python Tutorial, Release 3.7.0.",
+      "predicted_answer": "Based on the provided context, the title of the document is **Python Tutorial** and the release version is **3.7.0**.",
+      "retrieved_context": [
+        "publicity pertaining to distribution of the software without specific, written\nprior permission.\n(continues on next page)\n132 Appendix C. History and License",
+        "You can supply a di\ufb00erent version number to get that version, or you can run pip install --upgrade to\nupgrade the package to the latest version:\n98 Chapter 12. Virtual Environments and Packages",
+        "(continued from previous page)\n* This can be in the form of a textual message at program startup or\n* in documentation (online or textual) provided with the package.\n*\n* Redistribution and use in source and binary forms, with or without\n* modification, are permitted provided that the following conditions\n* are met:\n* 1. Redistributions of source code must retain the copyright\n* notice, this list of conditions and the following disclaimer.\n* 2. Redistributions in binary form must reproduce the above copyright\n* notice, this list of conditions and the following disclaimer in the\n* documentation and/or other materials provided with the distribution.\n* 3. All advertising materials mentioning features or use of this software",
+        "Python Tutorial\nRelease 3.7.0\nGuido van Rossum\nand the Python development team\nSeptember 02, 2018\nPython Software Foundation\nEmail: docs@python.org",
+        "err... reserved and offered to the public under the terms of the\nPython 2.2 license.\nAuthor: Zooko O'Whielacronx\nhttp://zooko.com/\nmailto:zooko@zooko.com\nCopyright 2000, Mojam Media, Inc., all rights reserved.\nAuthor: Skip Montanaro\nCopyright 1999, Bioreason, Inc., all rights reserved.\nAuthor: Andrew Dalke\n(continues on next page)\nC.3. Licenses and Acknowledgements for Incorporated Software 135"
+      ],
+      "retrieved_pages": [
+        138,
+        104,
+        147,
+        1,
+        141
+      ],
+      "expected_pages": [
+        1
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q002",
+      "question": "Who is credited as the author or development team of the tutorial?",
+      "expected_answer": "Guido van Rossum and the Python development team are credited.",
+      "predicted_answer": "Based on the context provided, the author is credited as **Guido van Rossum** and **the Python development team**.",
+      "retrieved_context": [
+        "Python Tutorial\nRelease 3.7.0\nGuido van Rossum\nand the Python development team\nSeptember 02, 2018\nPython Software Foundation\nEmail: docs@python.org",
+        "APPENDIX\nB\nABOUT THESE DOCUMENTS\nThese documents are generated from reStructuredText sources by Sphinx, a document processor speci\ufb01cally\nwritten for the Python documentation.\nDevelopment of the documentation and its toolchain is an entirely volunteer e\ufb00ort, just like Python itself. If\nyou want to contribute, please take a look at the reporting-bugs page for information on how to do so. New\nvolunteers are always welcome!\nMany thanks go to:\n\u2022 Fred L. Drake, Jr., the creator of the original Python documentation toolset and writer of much of the\ncontent;\n\u2022 the Docutils project for creating reStructuredText and the Docutils suite;\n\u2022 Fredrik Lundh for his Alternative Python Reference project from which Sphinx got many good ideas.",
+        "8 Chapter 2. Using the Python Interpreter",
+        "\u2022 Fredrik Lundh for his Alternative Python Reference project from which Sphinx got many good ideas.\nB.1 Contributors to the Python Documentation\nMany people have contributed to the Python language, the Python standard library, and the Python docu-\nmentation. See Misc/ACKS in the Python source distribution for a partial list of contributors.\nIt is only with the input and contributions of the Python community that Python has such wonderful\ndocumentation \u2013 Thank You!\n127",
+        "/****************************************************************\n*\n* The author of this software is David M. Gay.\n*\n* Copyright (c) 1991, 2000, 2001 by Lucent Technologies.\n*\n* Permission to use, copy, modify, and distribute this software for any\n* purpose without fee is hereby granted, provided that this entire notice\n* is included in all copies of any software which is or includes a copy\n* or modification of this software and in all copies of the supporting\n* documentation for such software.\n*\n* THIS SOFTWARE IS BEING PROVIDED \"AS IS\", WITHOUT ANY EXPRESS OR IMPLIED\n* WARRANTY. IN PARTICULAR, NEITHER THE AUTHOR NOR LUCENT MAKES ANY\n* REPRESENTATION OR WARRANTY OF ANY KIND CONCERNING THE MERCHANTABILITY"
+      ],
+      "retrieved_pages": [
+        1,
+        133,
+        14,
+        133,
+        145
+      ],
+      "expected_pages": [
+        1
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q003",
+      "question": "What date is shown on the title page of the tutorial?",
+      "expected_answer": "September 02, 2018.",
+      "predicted_answer": "September 02, 2018",
+      "retrieved_context": [
+        "Python Tutorial\nRelease 3.7.0\nGuido van Rossum\nand the Python development team\nSeptember 02, 2018\nPython Software Foundation\nEmail: docs@python.org",
+        "tion for output formatting and manipulation. The module also supports objects that are timezone aware.\n>>> # dates are easily constructed and formatted\n>>> from datetime import date\n>>> now = date.today()\n>>> now\ndatetime.date(2003, 12, 2)\n>>> now.strftime(\"%m-%d-%y. %d %b %Y is a %A on the %d day of %B.\")\n'12-02-03. 02 Dec 2003 is a Tuesday on the 02 day of December.'\n>>> # dates support calendar arithmetic\n>>> birthday = date(1964, 7, 31)\n>>> age = now - birthday\n>>> age.days\n14368\n10.9 Data Compression\nCommon data archiving and compression formats are directly supported by modules including: zlib, gzip,\nbz2, lzma, zipfile and tarfile.\n>>> import zlib\n>>> s = b'witch which has which witches wrist watch'\n>>> len(s)\n41",
+        "... print(line)\n<BR>Nov. 25, 09:43:32 PM EST\n>>> import smtplib\n>>> server = smtplib.SMTP('localhost')\n>>> server.sendmail('soothsayer@example.org', 'jcaesar@example.org',\n... \"\"\"To: jcaesar@example.org\n... From: soothsayer@example.org\n...\n... Beware the Ides of March.\n... \"\"\")\n>>> server.quit()\n(Note that the second example needs a mailserver running on localhost.)\n10.8 Dates and Times\nThe datetime module supplies classes for manipulating dates and times in both simple and complex ways.\nWhile date and time arithmetic is supported, the focus of the implementation is on e\ufb03cient member extrac-\n10.7. Internet Access 85",
+        "\ufb01le format:\n>>> import time, os.path\n>>> photofiles = ['img_1074.jpg', 'img_1076.jpg', 'img_1077.jpg']\n>>> class BatchRename(Template):\n... delimiter = '%'\n>>> fmt = input('Enter rename style (%d-date %n-seqnum %f-format): ')\nEnter rename style (%d-date %n-seqnum %f-format): Ashley_%n%f\n>>> t = BatchRename(fmt)\n>>> date = time.strftime('%d%b%y')\n>>> for i, filename in enumerate(photofiles):\n... base, ext = os.path.splitext(filename)\n... newname = t.substitute(d=date, n=i, f=ext)\n(continues on next page)\n90 Chapter 11. Brief Tour of the Standard Library \u2014 Part II",
+        "but essential for trying out the examples shown later.\nThe rest of the tutorial introduces various features of the Python language and system through examples,\nbeginning with simple expressions, statements and data types, through functions and modules, and \ufb01nally\ntouching upon advanced concepts like exceptions and user-de\ufb01ned classes.\n4 Chapter 1. Whetting Your Appetite"
+      ],
+      "retrieved_pages": [
+        1,
+        92,
+        91,
+        96,
+        10
+      ],
+      "expected_pages": [
+        1
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q004",
+      "question": "How does the introduction characterize Python as a programming language?",
+      "expected_answer": "It describes Python as easy to learn and powerful, with efficient high-level data structures and a simple but effective approach to object-oriented programming.",
+      "predicted_answer": "Based on the provided context, the introduction characterizes Python as an **easy to learn and powerful** programming language. Specifically, it highlights the following characteristics:\n\n*   **Structures and OOP:** It has **efficient high-level data structures** and a **simple but effective approach to object-oriented programming**.\n*   **Syntax and Nature:** Its **elegant syntax**, **dynamic typing**, and **interpreted nature** make it an **ideal language for scripting and rapid application development** in many areas on most platforms.\n*   **Readability and Conciseness:** Programs written in Python are described as being written **compactly and readably**, and they are typically **much shorter** than equivalent programs written in C, C++, or Java due to factors such as high-level data types, indentation-based grouping, and the lack of necessary variable or argument declarations.",
+      "retrieved_context": [
+        "Python is an easy to learn, powerful programming language. It has e\ufb03cient high-level data structures and\na simple but e\ufb00ective approach to object-oriented programming. Python\u2019s elegant syntax and dynamic\ntyping, together with its interpreted nature, make it an ideal language for scripting and rapid application\ndevelopment in many areas on most platforms.\nThe Python interpreter and the extensive standard library are freely available in source or binary form for all\nmajor platforms from the Python Web site, https://www.python.org/, and may be freely distributed. The\nsame site also contains distributions of and pointers to many free third party Python modules, programs\nand tools, and additional documentation.",
+        "because no compilation and linking is necessary. The interpreter can be used interactively, which makes it\neasy to experiment with features of the language, to write throw-away programs, or to test functions during\nbottom-up program development. It is also a handy desk calculator.\nPython enables programs to be written compactly and readably. Programs written in Python are typically\nmuch shorter than equivalent C, C++, or Java programs, for several reasons:\n\u2022 the high-level data types allow you to express complex operations in a single statement;\n\u2022 statement grouping is done by indentation instead of beginning and ending brackets;\n\u2022 no variable or argument declarations are necessary.",
+        "but essential for trying out the examples shown later.\nThe rest of the tutorial introduces various features of the Python language and system through examples,\nbeginning with simple expressions, statements and data types, through functions and modules, and \ufb01nally\ntouching upon advanced concepts like exceptions and user-de\ufb01ned classes.\n4 Chapter 1. Whetting Your Appetite",
+        "same site also contains distributions of and pointers to many free third party Python modules, programs\nand tools, and additional documentation.\nThe Python interpreter is easily extended with new functions and data types implemented in C or C++\n(or other languages callable from C). Python is also suitable as an extension language for customizable\napplications.\nThis tutorial introduces the reader informally to the basic concepts and features of the Python language\nand system. It helps to have a Python interpreter handy for hands-on experience, but all examples are\nself-contained, so the tutorial can be read o\ufb00-line as well.\nFor a description of standard objects and modules, see library-index. reference-index gives a more formal",
+        "CONTENTS\n1 Whetting Your Appetite 3\n2 Using the Python Interpreter 5\n2.1 Invoking the Interpreter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5\n2.2 The Interpreter and Its Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6\n3 An Informal Introduction to Python 9\n3.1 Using Python as a Calculator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9\n3.2 First Steps Towards Programming . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16\n4 More Control Flow Tools 19\n4.1 if Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19"
+      ],
+      "retrieved_pages": [
+        7,
+        9,
+        10,
+        7,
+        3
+      ],
+      "expected_pages": [
+        7
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q005",
+      "question": "According to the introduction, what kinds of development is Python especially suitable for?",
+      "expected_answer": "The introduction says Python is ideal for scripting and rapid application development in many areas on most platforms.",
+      "predicted_answer": "Based on the provided text, Python is an ideal language for **scripting and rapid application development**. Additionally, it allows for **experimentation**, writing **throw-away programs**, or testing functions during **bottom-up program development**.",
+      "retrieved_context": [
+        "Python is an easy to learn, powerful programming language. It has e\ufb03cient high-level data structures and\na simple but e\ufb00ective approach to object-oriented programming. Python\u2019s elegant syntax and dynamic\ntyping, together with its interpreted nature, make it an ideal language for scripting and rapid application\ndevelopment in many areas on most platforms.\nThe Python interpreter and the extensive standard library are freely available in source or binary form for all\nmajor platforms from the Python Web site, https://www.python.org/, and may be freely distributed. The\nsame site also contains distributions of and pointers to many free third party Python modules, programs\nand tools, and additional documentation.",
+        "Python is simpler to use, available on Windows, Mac OS X, and Unix operating systems, and will help you\nget the job done more quickly.\nPython is simple to use, but it is a real programming language, o\ufb00ering much more structure and support\nfor large programs than shell scripts or batch \ufb01les can o\ufb00er. On the other hand, Python also o\ufb00ers much\nmore error checking than C, and, being a very-high-level language, it has high-level data types built in, such\nas \ufb02exible arrays and dictionaries. Because of its more general data types Python is applicable to a much\nlarger problem domain than Awk or even Perl, yet many things are at least as easy in Python as in those\nlanguages.",
+        "because no compilation and linking is necessary. The interpreter can be used interactively, which makes it\neasy to experiment with features of the language, to write throw-away programs, or to test functions during\nbottom-up program development. It is also a handy desk calculator.\nPython enables programs to be written compactly and readably. Programs written in Python are typically\nmuch shorter than equivalent C, C++, or Java programs, for several reasons:\n\u2022 the high-level data types allow you to express complex operations in a single statement;\n\u2022 statement grouping is done by indentation instead of beginning and ending brackets;\n\u2022 no variable or argument declarations are necessary.",
+        "CONTENTS\n1 Whetting Your Appetite 3\n2 Using the Python Interpreter 5\n2.1 Invoking the Interpreter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5\n2.2 The Interpreter and Its Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6\n3 An Informal Introduction to Python 9\n3.1 Using Python as a Calculator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9\n3.2 First Steps Towards Programming . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16\n4 More Control Flow Tools 19\n4.1 if Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19",
+        "same site also contains distributions of and pointers to many free third party Python modules, programs\nand tools, and additional documentation.\nThe Python interpreter is easily extended with new functions and data types implemented in C or C++\n(or other languages callable from C). Python is also suitable as an extension language for customizable\napplications.\nThis tutorial introduces the reader informally to the basic concepts and features of the Python language\nand system. It helps to have a Python interpreter handy for hands-on experience, but all examples are\nself-contained, so the tutorial can be read o\ufb00-line as well.\nFor a description of standard objects and modules, see library-index. reference-index gives a more formal"
+      ],
+      "retrieved_pages": [
+        7,
+        9,
+        9,
+        3,
+        7
+      ],
+      "expected_pages": [
+        7
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q006",
+      "question": "Name two example tasks that the tutorial says someone might want to automate with Python.",
+      "expected_answer": "Examples include performing search-and-replace across many text files and renaming or rearranging many photo files. Other examples given include creating a small custom database, a specialized GUI application, or a simple game.",
+      "predicted_answer": "Based on the provided context, two example tasks someone might want to automate are:\n1. Performing a search-and-replace over a large number of text files.\n2. Renaming and rearranging a bunch of photo files in a complicated way.\n\n(Other examples mentioned include writing a small custom database, a specialized GUI application, or a simple game.)",
+      "retrieved_context": [
+        "but essential for trying out the examples shown later.\nThe rest of the tutorial introduces various features of the Python language and system through examples,\nbeginning with simple expressions, statements and data types, through functions and modules, and \ufb01nally\ntouching upon advanced concepts like exceptions and user-de\ufb01ned classes.\n4 Chapter 1. Whetting Your Appetite",
+        "CHAPTER\nTHREE\nAN INFORMAL INTRODUCTION TO PYTHON\nIn the following examples, input and output are distinguished by the presence or absence of prompts (>>>\nand \u2026): to repeat the example, you must type everything after the prompt, when the prompt appears; lines\nthat do not begin with a prompt are output from the interpreter. Note that a secondary prompt on a line\nby itself in an example means you must type a blank line; this is used to end a multi-line command.\nMany of the examples in this manual, even those entered at the interactive prompt, include comments.\nComments in Python start with the hash character, #, and extend to the end of the physical line. A",
+        "APPENDIX\nA\nGLOSSARY\n>>> The default Python prompt of the interactive shell. Often seen for code examples which can be executed\ninteractively in the interpreter.\n... The default Python prompt of the interactive shell when entering code for an indented code block, when\nwithin a pair of matching left and right delimiters (parentheses, square brackets, curly braces or triple\nquotes), or after specifying a decorator.\n2to3 A tool that tries to convert Python 2.x code to Python 3.x code by handling most of the incompati-\nbilities which can be detected by parsing the source and traversing the parse tree.\n2to3 is available in the standard library as lib2to3; a standalone entry point is provided as Tools/\nscripts/2to3. See 2to3-reference.",
+        "same site also contains distributions of and pointers to many free third party Python modules, programs\nand tools, and additional documentation.\nThe Python interpreter is easily extended with new functions and data types implemented in C or C++\n(or other languages callable from C). Python is also suitable as an extension language for customizable\napplications.\nThis tutorial introduces the reader informally to the basic concepts and features of the Python language\nand system. It helps to have a Python interpreter handy for hands-on experience, but all examples are\nself-contained, so the tutorial can be read o\ufb00-line as well.\nFor a description of standard objects and modules, see library-index. reference-index gives a more formal",
+        "CHAPTER\nONE\nWHETTING YOUR APPETITE\nIf you do much work on computers, eventually you \ufb01nd that there\u2019s some task you\u2019d like to automate. For\nexample, you may wish to perform a search-and-replace over a large number of text \ufb01les, or rename and\nrearrange a bunch of photo \ufb01les in a complicated way. Perhaps you\u2019d like to write a small custom database,\nor a specialized GUI application, or a simple game.\nIf you\u2019re a professional software developer, you may have to work with several C/C++/Java libraries but\n\ufb01nd the usual write/compile/test/re-compile cycle is too slow. Perhaps you\u2019re writing a test suite for such\na library and \ufb01nd writing the testing code a tedious task. Or maybe you\u2019ve written a program that could"
+      ],
+      "retrieved_pages": [
+        10,
+        15,
+        119,
+        7,
+        9
+      ],
+      "expected_pages": [
+        9
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q007",
+      "question": "Why does the tutorial say Python can save development time compared with compiled languages?",
+      "expected_answer": "Python is interpreted, so program development does not require a compilation and linking cycle; the interpreter can also be used interactively to experiment and test functions.",
+      "predicted_answer": "According to the context, Python can save development time compared with compiled languages for the following reasons:\n\n*   **No compilation or linking:** Python is an interpreted language where \"no compilation and linking is necessary,\" which saves considerable time during program development. Additionally, it allows the interpreter to be used interactively, making experimentation easier.\n*   **Shorter code:** Programs written in Python are typically much shorter than equivalent programs in C, C++, or Java, due to high-level data types allowing complex operations in a single statement, statement grouping by indentation instead of brackets, and no necessary variable or argument declarations.\n*   **Simplicity and Availability:** Python is simpler to use and available on Windows, Mac OS X, and Unix operating systems, which helps users get the job done more quickly.\n*   **Standard Modules:** It comes with a large collection of standard modules (such as file I/O, system calls, and GUI interfaces) that can be used as the basis for programs, avoiding the need to write testing code or create extension languages from scratch.",
+      "retrieved_context": [
+        "because no compilation and linking is necessary. The interpreter can be used interactively, which makes it\neasy to experiment with features of the language, to write throw-away programs, or to test functions during\nbottom-up program development. It is also a handy desk calculator.\nPython enables programs to be written compactly and readably. Programs written in Python are typically\nmuch shorter than equivalent C, C++, or Java programs, for several reasons:\n\u2022 the high-level data types allow you to express complex operations in a single statement;\n\u2022 statement grouping is done by indentation instead of beginning and ending brackets;\n\u2022 no variable or argument declarations are necessary.",
+        "larger problem domain than Awk or even Perl, yet many things are at least as easy in Python as in those\nlanguages.\nPython allows you to split your program into modules that can be reused in other Python programs. It\ncomes with a large collection of standard modules that you can use as the basis of your programs \u2014 or as\nexamples to start learning to program in Python. Some of these modules provide things like \ufb01le I/O, system\ncalls, sockets, and even interfaces to graphical user interface toolkits like Tk.\nPython is an interpreted language, which can save you considerable time during program development\nbecause no compilation and linking is necessary. The interpreter can be used interactively, which makes it",
+        "Python is simpler to use, available on Windows, Mac OS X, and Unix operating systems, and will help you\nget the job done more quickly.\nPython is simple to use, but it is a real programming language, o\ufb00ering much more structure and support\nfor large programs than shell scripts or batch \ufb01les can o\ufb00er. On the other hand, Python also o\ufb00ers much\nmore error checking than C, and, being a very-high-level language, it has high-level data types built in, such\nas \ufb02exible arrays and dictionaries. Because of its more general data types Python is applicable to a much\nlarger problem domain than Awk or even Perl, yet many things are at least as easy in Python as in those\nlanguages.",
+        "The-Oswitch removes assert statements, the-OOswitch removes both assert statements and __doc__\nstrings. Since some programs may rely on having these available, you should only use this option if\nyou know what you\u2019re doing. \u201cOptimized\u201d modules have an opt- tag and are usually smaller. Future\nreleases may change the e\ufb00ects of optimization.\n\u2022 A program doesn\u2019t run any faster when it is read from a .pyc \ufb01le than when it is read from a .py \ufb01le;\nthe only thing that\u2019s faster about .pyc \ufb01les is the speed with which they are loaded.\n\u2022 The module compileall can create .pyc \ufb01les for all modules in a directory.\n\u2022 There is more detail on this process, including a \ufb02ow chart of the decisions, in PEP 3147.\n6.2 Standard Modules",
+        "a library and \ufb01nd writing the testing code a tedious task. Or maybe you\u2019ve written a program that could\nuse an extension language, and you don\u2019t want to design and implement a whole new language for your\napplication.\nPython is just the language for you.\nYou could write a Unix shell script or Windows batch \ufb01les for some of these tasks, but shell scripts are best\nat moving around \ufb01les and changing text data, not well-suited for GUI applications or games. You could\nwrite a C/C++/Java program, but it can take a lot of development time to get even a \ufb01rst-draft program.\nPython is simpler to use, available on Windows, Mac OS X, and Unix operating systems, and will help you\nget the job done more quickly."
+      ],
+      "retrieved_pages": [
+        9,
+        9,
+        9,
+        52,
+        9
+      ],
+      "expected_pages": [
+        9
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q008",
+      "question": "What is the origin of the name Python according to the tutorial?",
+      "expected_answer": "The name comes from the BBC show Monty Python's Flying Circus and is not related to reptiles.",
+      "predicted_answer": "According to the tutorial, the name Python is named after the BBC show \u201cMonty Python\u2019s Flying Circus.\u201d",
+      "retrieved_context": [
+        "Python is an easy to learn, powerful programming language. It has e\ufb03cient high-level data structures and\na simple but e\ufb00ective approach to object-oriented programming. Python\u2019s elegant syntax and dynamic\ntyping, together with its interpreted nature, make it an ideal language for scripting and rapid application\ndevelopment in many areas on most platforms.\nThe Python interpreter and the extensive standard library are freely available in source or binary form for all\nmajor platforms from the Python Web site, https://www.python.org/, and may be freely distributed. The\nsame site also contains distributions of and pointers to many free third party Python modules, programs\nand tools, and additional documentation.",
+        "but essential for trying out the examples shown later.\nThe rest of the tutorial introduces various features of the Python language and system through examples,\nbeginning with simple expressions, statements and data types, through functions and modules, and \ufb01nally\ntouching upon advanced concepts like exceptions and user-de\ufb01ned classes.\n4 Chapter 1. Whetting Your Appetite",
+        "are really hooked, you can link the Python interpreter into an application written in C and use it as an\nextension or command language for that application.\nBy the way, the language is named after the BBC show \u201cMonty Python\u2019s Flying Circus\u201d and has nothing\nto do with reptiles. Making references to Monty Python skits in documentation is not only allowed, it is\nencouraged!\nNow that you are all excited about Python, you\u2019ll want to examine it in some more detail. Since the best\nway to learn a language is to use it, the tutorial invites you to play with the Python interpreter as you read.\nInthenextchapter, themechanicsofusingtheinterpreterareexplained. Thisisrathermundaneinformation,\nbut essential for trying out the examples shown later.",
+        "APPENDIX\nC\nHISTORY AND LICENSE\nC.1 History of the software\nPython was created in the early 1990s by Guido van Rossum at Stichting Mathematisch Centrum (CWI, see\nhttps://www.cwi.nl/) in the Netherlands as a successor of a language called ABC. Guido remains Python\u2019s\nprincipal author, although it includes many contributions from others.\nIn 1995, Guido continued his work on Python at the Corporation for National Research Initiatives (CNRI,\nsee https://www.cnri.reston.va.us/) in Reston, Virginia where he released several versions of the software.\nIn May 2000, Guido and the Python core development team moved to BeOpen.com to form the BeOpen\nPythonLabs team. In October of the same year, the PythonLabs team moved to Digital Creations (now",
+        "Python Tutorial\nRelease 3.7.0\nGuido van Rossum\nand the Python development team\nSeptember 02, 2018\nPython Software Foundation\nEmail: docs@python.org"
+      ],
+      "retrieved_pages": [
+        7,
+        10,
+        10,
+        135,
+        1
+      ],
+      "expected_pages": [
+        10
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q009",
+      "question": "What command does the tutorial show for starting the Python 3.7 interpreter from a Unix shell?",
+      "expected_answer": "The tutorial shows the command `python3.7`.",
+      "predicted_answer": "Based on the context, the tutorial shows that you can start the interpreter by typing the command **`python3.7`** to the shell (assuming `/usr/local/bin` is in your search path).",
+      "retrieved_context": [
+        "CHAPTER\nTW\nO\nUSING\nTHE PYTHON INTERPRETER\n2.1 Invoking the Interpreter\nThe Python interpreter is usually installed as /usr/local/bin/python3.7 on those machines where it is\navailable; putting /usr/local/bin in your Unix shell\u2019s search path makes it possible to start it by typing\nthe command:\npython3.7\nto the shell.1 Since the choice of the directory where the interpreter lives is an installation option, other\nplaces are possible; check with your local Python guru or system administrator. (E.g., /usr/local/python\nis a popular alternative location.)\nOn Windows machines, the Python installation is usually placed in C:\\Program Files\\Python37\\, though",
+        "The interpreter operates somewhat like the Unix shell: when called with standard input connected to a tty\ndevice, it reads and executes commands interactively; when called with a \ufb01le name argument or with a \ufb01le\nas standard input, it reads and executes a script from that \ufb01le.\nA second way of starting the interpreter is python -c command [arg] ..., which executes the statement(s)\nin command, analogous to the shell\u2019s -c option. Since Python statements often contain spaces or other\ncharacters that are special to the shell, it is usually advised to quote command in its entirety with single\nquotes.\nSome Python modules are also useful as scripts. These can be invoked using python -m module [arg] ...,",
+        "to the name of a \ufb01le containing your start-up commands. This is similar to the .profile feature of the Unix\nshells.\nThis \ufb01le is only read in interactive sessions, not when Python reads commands from a script, and not when\n/dev/tty is given as the explicit source of commands (which otherwise behaves like an interactive session). It\nis executed in the same namespace where interactive commands are executed, so that objects that it de\ufb01nes\nor imports can be used without quali\ufb01cation in the interactive session. You can also change the prompts\nsys.ps1 and sys.ps2 in this \ufb01le.\nIf you want to read an additional start-up \ufb01le from the current directory, you can program this in the",
+        "python3 -m venv tutorial-env\nThis will create the tutorial-env directory if it doesn\u2019t exist, and also create directories inside it containing\na copy of the Python interpreter, the standard library, and various supporting \ufb01les.\nOnce you\u2019ve created a virtual environment, you may activate it.\nOn Windows, run:\ntutorial-env\\Scripts\\activate.bat\nOn Unix or MacOS, run:\nsource tutorial-env/bin/activate\n97",
+        "the following command: quit().\nThe interpreter\u2019s line-editing features include interactive editing, history substitution and code completion\non systems that support readline. Perhaps the quickest check to see whether command line editing is\nsupported is typing Control-P to the \ufb01rst Python prompt you get. If it beeps, you have command line\nediting; see Appendix Interactive Input Editing and History Substitution for an introduction to the keys. If\nnothing appears to happen, or if ^P is echoed, command line editing isn\u2019t available; you\u2019ll only be able to\nuse backspace to remove characters from the current line.\nThe interpreter operates somewhat like the Unix shell: when called with standard input connected to a tty"
+      ],
+      "retrieved_pages": [
+        11,
+        11,
+        118,
+        103,
+        11
+      ],
+      "expected_pages": [
+        11
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q010",
+      "question": "What does the tutorial say happens when a script name and additional arguments are passed to the interpreter?",
+      "expected_answer": "The script name and additional arguments are turned into a list of strings and assigned to `sys.argv` in the `sys` module.",
+      "predicted_answer": "Based on the context provided in section 2.1.1 Argument Passing, when known to the interpreter, the script name and additional arguments thereafter are turned into a list of strings and assigned to the **argv** variable in the **sys** module. You can access this list by executing `import sys`.",
+      "retrieved_context": [
+        "All command line options are described in using-on-general.\n2.1.1 Argument Passing\nWhen known to the interpreter, the script name and additional arguments thereafter are turned into a list\nof strings and assigned to the argv variable in the sys module. You can access this list by executing import\nsys. The length of the list is at least one; when no script and no arguments are given, sys.argv[0] is an\nempty string. When the script name is given as '-' (meaning standard input), sys.argv[0] is set to '-'.\nWhen -c command is used, sys.argv[0] is set to '-c'. When -m module is used, sys.argv[0] is set to\nthe full name of the located module. Options found after -c command or -m module are not consumed by",
+        "the full name of the located module. Options found after -c command or -m module are not consumed by\nthe Python interpreter\u2019s option processing but left in sys.argv for the command or module to handle.\n2.1.2 Interactive Mode\nWhen commands are read from a tty, the interpreter is said to be in interactive mode. In this mode it prompts\nfor the next command with the primary prompt, usually three greater-than signs (>>>); for continuation lines\nit prompts with the secondary prompt, by default three dots (...). The interpreter prints a welcome message\nstating its version number and a copyright notice before printing the \ufb01rst prompt:\n$ python3.7\nPython 3.7 (default, Sep 16 2015, 09:25:04)\n[GCC 4.8.2] on linux",
+        "extension can also be .pyw, in that case, the console window that normally appears is suppressed.\n16.1.3 The Interactive Startup File\nWhen you use Python interactively, it is frequently handy to have some standard commands executed every\ntime the interpreter is started. You can do this by setting an environment variable named PYTHONSTARTUP\n1 A problem with the GNU Readline package may prevent this.\n111",
+        "CHAPTER\nSIX\nMODULES\nIf you quit from the Python interpreter and enter it again, the de\ufb01nitions you have made (functions and\nvariables) are lost. Therefore, if you want to write a somewhat longer program, you are better o\ufb00 using a\ntext editor to prepare the input for the interpreter and running it with that \ufb01le as input instead. This is\nknown as creating a script. As your program gets longer, you may want to split it into several \ufb01les for easier\nmaintenance. You may also want to use a handy function that you\u2019ve written in several programs without\ncopying its de\ufb01nition into each program.\nTo support this, Python has a way to put de\ufb01nitions in a \ufb01le and use them in a script or in an interactive",
+        "do not use this facility since it introduces an unknown set of names into the interpreter, possibly hiding some\nthings you have already de\ufb01ned.\nNote that in general the practice of importing * from a module or package is frowned upon, since it often\ncauses poorly readable code. However, it is okay to use it to save typing in interactive sessions.\nIf the module name is followed by as, then the name following as is bound directly to the imported module.\n>>> import fibo as fib\n>>> fib.fib(500)\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377\n1 In fact function de\ufb01nitions are also \u2018statements\u2019 that are \u2018executed\u2019; the execution of a module-level function de\ufb01nition\nenters the function name in the module\u2019s global symbol table.\n44 Chapter 6. Modules"
+      ],
+      "retrieved_pages": [
+        12,
+        12,
+        117,
+        49,
+        50
+      ],
+      "expected_pages": [
+        12
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q011",
+      "question": "Which character starts a Python comment, and where does that comment extend?",
+      "expected_answer": "The hash character (`#`) starts a comment, and the comment extends to the end of the physical line.",
+      "predicted_answer": "Based on the provided context, comments in Python start with the **hash character (#)** and **extend to the end of the physical line**.",
+      "retrieved_context": [
+        "Comments in Python start with the hash character, #, and extend to the end of the physical line. A\ncomment may appear at the start of a line or following whitespace or code, but not within a string literal.\nA hash character within a string literal is just a hash character. Since comments are to clarify code and are\nnot interpreted by Python, they may be omitted when typing in examples.\nSome examples:\n# this is the first comment\nspam = 1 # and this is the second comment\n# ... and now a third!\ntext = \"# This is not a comment because it's inside quotes.\"\n3.1 Using Python as a Calculator\nLet\u2019s try some simple Python commands. Start the interpreter and wait for the primary prompt, >>>. (It\nshouldn\u2019t take long.)\n3.1.1 Numbers",
+        "CHAPTER\nTHREE\nAN INFORMAL INTRODUCTION TO PYTHON\nIn the following examples, input and output are distinguished by the presence or absence of prompts (>>>\nand \u2026): to repeat the example, you must type everything after the prompt, when the prompt appears; lines\nthat do not begin with a prompt are output from the interpreter. Note that a secondary prompt on a line\nby itself in an example means you must type a blank line; this is used to end a multi-line command.\nMany of the examples in this manual, even those entered at the interactive prompt, include comments.\nComments in Python start with the hash character, #, and extend to the end of the physical line. A",
+        "executable mode. The #! must be the \ufb01rst two characters of the \ufb01le. On some platforms, this \ufb01rst line\nmust end with a Unix-style line ending ('\\n'), not a Windows ('\\r\\n') line ending. Note that the hash, or\npound, character, '#', is used to start a comment in Python.\nThe script can be given an executable mode, or permission, using the chmod command.\n$ chmod +x myscript.py\nOn Windows systems, there is no notion of an \u201cexecutable mode\u201d. The Python installer automatically\nassociates .py \ufb01les with python.exe so that a double-click on a Python \ufb01le will run it as a script. The\nextension can also be .pyw, in that case, the console window that normally appears is suppressed.\n16.1.3 The Interactive Startup File",
+        "$ python3.7\nPython 3.7 (default, Sep 16 2015, 09:25:04)\n[GCC 4.8.2] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>>\nContinuation lines are needed when entering a multi-line construct. As an example, take a look at this if\nstatement:\n>>> the_world_is_flat = True\n>>> if the_world_is_flat:\n... print(\"Be careful not to fall off!\")\n...\nBe careful not to fall off!\nFor more on interactive mode, see Interactive Mode.\n2.2 The Interpreter and Its Environment\n2.2.1 Source Code Encoding\nBy default, Python source \ufb01les are treated as encoded in UTF-8. In that encoding, characters of most\nlanguages in the world can be used simultaneously in string literals, identi\ufb01ers and comments \u2014 although",
+        "languages in the world can be used simultaneously in string literals, identi\ufb01ers and comments \u2014 although\nthe standard library only uses ASCII characters for identi\ufb01ers, a convention that any portable code should\nfollow. To display all these characters properly, your editor must recognize that the \ufb01le is UTF-8, and it\nmust use a font that supports all the characters in the \ufb01le.\nTo declare an encoding other than the default one, a special comment line should be added as the \ufb01rst line\nof the \ufb01le. The syntax is as follows:\n# -*- coding: encoding -*-\nwhere encoding is one of the valid codecs supported by Python.\n6 Chapter 2. Using the Python Interpreter"
+      ],
+      "retrieved_pages": [
+        15,
+        15,
+        117,
+        12,
+        12
+      ],
+      "expected_pages": [
+        15
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q012",
+      "question": "What is the difference between `/`, `//`, and `%` in the tutorial's arithmetic examples?",
+      "expected_answer": "`/` performs division and returns a float; `//` performs floor division and discards the fractional part; `%` returns the remainder.",
+      "predicted_answer": "Based on the provided context, the differences between these operators are:\n\n*   **`/`** is classic division and always returns a float.\n*   **`//`** performs floor division, discarding any fractional result to return an integer.\n*   **`%`** calculates the remainder of the division.",
+      "retrieved_context": [
+        "about plus and minus signs:\n>>> '12'.zfill(5)\n'00012'\n>>> '-3.14'.zfill(7)\n'-003.14'\n>>> '3.14159265359'.zfill(5)\n'3.14159265359'\n7.1.4 Old string formatting\nThe % operator can also be used for string formatting. It interprets the left argument much like a sprintf()-\nstyle format string to be applied to the right argument, and returns the string resulting from this formatting\noperation. For example:\n56 Chapter 7. Input and Output",
+        "3602879701896397 / 2 ** 55. Since all of these decimal values share the same approximation,\nany one of them could be displayed while still preserving the invariant eval(repr(x)) == x.\nHistorically, the Python prompt and built-in repr() function would choose the one with 17 signi\ufb01cant\ndigits, 0.10000000000000001. Starting with Python 3.1, Python (on most systems) is now able to choose\nthe shortest of these and simply display 0.1.\nNote that this is in the very nature of binary \ufb02oating-point: this is not a bug in Python, and it is not a\nbug in your code either. You\u2019ll see the same kind of thing in all languages that support your hardware\u2019s",
+        "CHAPTER\nTHREE\nAN INFORMAL INTRODUCTION TO PYTHON\nIn the following examples, input and output are distinguished by the presence or absence of prompts (>>>\nand \u2026): to repeat the example, you must type everything after the prompt, when the prompt appears; lines\nthat do not begin with a prompt are output from the interpreter. Note that a secondary prompt on a line\nby itself in an example means you must type a blank line; this is used to end a multi-line command.\nMany of the examples in this manual, even those entered at the interactive prompt, include comments.\nComments in Python start with the hash character, #, and extend to the end of the physical line. A",
+        "Division (/) always returns a \ufb02oat. To do \ufb02oor division and get an integer result (discarding any fractional\nresult) you can use the // operator; to calculate the remainder you can use %:\n>>> 17 / 3 # classic division returns a float\n5.666666666666667\n>>>\n>>> 17 // 3 # floor division discards the fractional part\n5\n>>> 17 % 3 # the % operator returns the remainder of the division\n2\n>>> 5 * 3 + 2 # result * divisor + remainder\n17\nWith Python, it is possible to use the ** operator to calculate powers1:\n>>> 5 ** 2 # 5 squared\n25\n>>> 2 ** 7 # 2 to the power of 7\n128\nThe equal sign (=) is used to assign a value to a variable. Afterwards, no result is displayed before the next\ninteractive prompt:\n>>> width = 20\n>>> height = 5 * 9",
+        "CHAPTER\nFIFTEEN\nFLOATING POINT ARITHMETIC: ISSUES AND LIMITATIONS\nFloating-point numbers are represented in computer hardware as base 2 (binary) fractions. For example,\nthe decimal fraction\n0.125\nhas value 1/10 + 2/100 + 5/1000, and in the same way the binary fraction\n0.001\nhas value 0/2 + 0/4 + 1/8. These two fractions have identical values, the only real di\ufb00erence being that the\n\ufb01rst is written in base 10 fractional notation, and the second in base 2.\nUnfortunately, most decimal fractions cannot be represented exactly as binary fractions. A consequence is\nthat, in general, the decimal \ufb02oating-point numbers you enter are only approximated by the binary \ufb02oating-\npoint numbers actually stored in the machine."
+      ],
+      "retrieved_pages": [
+        62,
+        112,
+        15,
+        16,
+        111
+      ],
+      "expected_pages": [
+        16
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q013",
+      "question": "How can a string be written using quote characters, and how can a quote inside it be escaped?",
+      "expected_answer": "A string can be enclosed in single quotes or double quotes. A backslash can be used to escape a quote character.",
+      "predicted_answer": "Based on the provided context, a string can be written by enclosing it in **single quotes** ('...'), **double quotes** (\"...\"), or using **triple-quotes** (\"\"\"...\"\"\") for multi-line strings. To escape a quote character inside a string, you must use a **backslash (\\)** before the quote. For example, within single quotes, you have to escape a single quote using `\\'`, and similarly within double quotes, you would escape a double quote (though the text notes that single quotes don't need escaping inside double quotes). The specific rule mentioned is: \"The string is enclosed in double quotes if the string contains a single quote and no double quotes, otherwise it is enclosed in single quotes.\"",
+      "retrieved_context": [
+        "\"doesn't\"\n>>> '\"Yes,\" they said.'\n'\"Yes,\" they said.'\n>>> \"\\\"Yes,\\\" they said.\"\n'\"Yes,\" they said.'\n>>> '\"Isn\\'t,\" they said.'\n'\"Isn\\'t,\" they said.'\nIn the interactive interpreter, the output string is enclosed in quotes and special characters are escaped with\nbackslashes. While this might sometimes look di\ufb00erent from the input (the enclosing quotes could change),\nthe two strings are equivalent. The string is enclosed in double quotes if the string contains a single quote\nand no double quotes, otherwise it is enclosed in single quotes. The print() function produces a more\nreadable output, by omitting the enclosing quotes and by printing escaped and special characters:\n>>> '\"Isn\\'t,\" they said.'\n'\"Isn\\'t,\" they said.'",
+        "readable output, by omitting the enclosing quotes and by printing escaped and special characters:\n>>> '\"Isn\\'t,\" they said.'\n'\"Isn\\'t,\" they said.'\n>>> print('\"Isn\\'t,\" they said.')\n\"Isn't,\" they said.\n>>> s = 'First line.\\nSecond line.' # \\n means newline\n>>> s # without print(), \\n is included in the output\n'First line.\\nSecond line.'\n>>> print(s) # with print(), \\n produces a new line\nFirst line.\nSecond line.\nIf you don\u2019t want characters prefaced by \\ to be interpreted as special characters, you can use raw strings\nby adding an r before the \ufb01rst quote:\n>>> print('C:\\some\\name') # here \\n means newline!\nC:\\some\name\n>>> print(r'C:\\some\\name') # note the r before the quote\nC:\\some\\name",
+        ">>> print('C:\\some\\name') # here \\n means newline!\nC:\\some\name\n>>> print(r'C:\\some\\name') # note the r before the quote\nC:\\some\\name\nString literals can span multiple lines. One way is using triple-quotes: \"\"\"...\"\"\" or '''...'''. End of\nlines are automatically included in the string, but it\u2019s possible to prevent this by adding a \\ at the end of\nthe line. The following example:\n2 Unlike other languages, special characters such as \\n have the same meaning with both single ('...') and double (\"...\")\nquotes. The only di\ufb00erence between the two is that within single quotes you don\u2019t need to escape \" (but you have to escape\n\\') and vice versa.\n3.1. Using Python as a Calculator 11",
+        "Comments in Python start with the hash character, #, and extend to the end of the physical line. A\ncomment may appear at the start of a line or following whitespace or code, but not within a string literal.\nA hash character within a string literal is just a hash character. Since comments are to clarify code and are\nnot interpreted by Python, they may be omitted when typing in examples.\nSome examples:\n# this is the first comment\nspam = 1 # and this is the second comment\n# ... and now a third!\ntext = \"# This is not a comment because it's inside quotes.\"\n3.1 Using Python as a Calculator\nLet\u2019s try some simple Python commands. Start the interpreter and wait for the primary prompt, >>>. (It\nshouldn\u2019t take long.)\n3.1.1 Numbers",
+        "In addition to int and float, Python supports other types of numbers, such as Decimal and Fraction.\nPython also has built-in support for complex numbers, and uses the j or J su\ufb03x to indicate the imaginary\npart (e.g. 3+5j).\n3.1.2 Strings\nBesides numbers, Python can also manipulate strings, which can be expressed in several ways. They can be\nenclosed in single quotes ('...') or double quotes (\"...\") with the same result2. \\ can be used to escape\nquotes:\n>>> 'spam eggs' # single quotes\n'spam eggs'\n>>> 'doesn\\'t' # use \\' to escape the single quote...\n\"doesn't\"\n>>> \"doesn't\" # ...or use double quotes instead\n\"doesn't\"\n>>> '\"Yes,\" they said.'\n'\"Yes,\" they said.'\n>>> \"\\\"Yes,\\\" they said.\"\n'\"Yes,\" they said.'\n>>> '\"Isn\\'t,\" they said.'"
+      ],
+      "retrieved_pages": [
+        17,
+        17,
+        17,
+        15,
+        17
+      ],
+      "expected_pages": [
+        17
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q014",
+      "question": "Are Python strings mutable according to the tutorial?",
+      "expected_answer": "No. Python strings are immutable, so assigning to an indexed position in a string raises a TypeError.",
+      "predicted_answer": "No, according to the tutorial, Python strings are not mutable. The text explicitly states: \"Python strings cannot be changed \u2014 they are immutable.\" It further explains that attempting to assign to an indexed position in a string results in a `TypeError`.",
+      "retrieved_context": [
+        "has a possibly surprising e\ufb00ect on the semantics of Python code involving mutable objects such as lists,\ndictionaries, and most other types. This is usually used to the bene\ufb01t of the program, since aliases behave\nlike pointers in some respects. For example, passing an object is cheap since only a pointer is passed by the\nimplementation; and if a function modi\ufb01es an object passed as an argument, the caller will see the change\n\u2014 this eliminates the need for two di\ufb00erent argument passing mechanisms as in Pascal.\n9.2 Python Scopes and Namespaces\nBefore introducing classes, I \ufb01rst have to tell you something about Python\u2019s scope rules. Class de\ufb01nitions",
+        ">>> text = ('Put several strings within parentheses '\n... 'to have them joined together.')\n>>> text\n'Put several strings within parentheses to have them joined together.'\nThis only works with two literals though, not with variables or expressions:\n>>> prefix = 'Py'\n>>> prefix 'thon' # can't concatenate a variable and a string literal\n...\nSyntaxError: invalid syntax\n>>> ('un' * 3) 'ium'\n...\nSyntaxError: invalid syntax\nIf you want to concatenate variables or a variable and a literal, use +:\n>>> prefix + 'thon'\n'Python'\nStrings can be indexed (subscripted), with the \ufb01rst character having index 0. There is no separate character\ntype; a character is simply a string of size one:\n>>> word = 'Python'\n>>> word[0] # character in position 0\n'P'",
+        "$ python3.7\nPython 3.7 (default, Sep 16 2015, 09:25:04)\n[GCC 4.8.2] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>>\nContinuation lines are needed when entering a multi-line construct. As an example, take a look at this if\nstatement:\n>>> the_world_is_flat = True\n>>> if the_world_is_flat:\n... print(\"Be careful not to fall off!\")\n...\nBe careful not to fall off!\nFor more on interactive mode, see Interactive Mode.\n2.2 The Interpreter and Its Environment\n2.2.1 Source Code Encoding\nBy default, Python source \ufb01les are treated as encoded in UTF-8. In that encoding, characters of most\nlanguages in the world can be used simultaneously in string literals, identi\ufb01ers and comments \u2014 although",
+        "As discussed in A Word About Names and Objects, shared data can have possibly surprising e\ufb00ects with\ninvolving mutable objects such as lists and dictionaries. For example, the tricks list in the following code\nshould not be used as a class variable because just a single list would be shared by all Dog instances:\nclass Dog:\ntricks = [] # mistaken use of a class variable\ndef __init__(self, name):\nself.name = name\ndef add_trick(self, trick):\nself.tricks.append(trick)\n>>> d = Dog('Fido')\n>>> e = Dog('Buddy')\n>>> d.add_trick('roll over')\n>>> e.add_trick('play dead')\n>>> d.tricks # unexpectedly shared by all dogs\n['roll over', 'play dead']\nCorrect design of the class should use an instance variable instead:\nclass Dog:\ndef __init__(self, name):",
+        "However, out of range slice indexes are handled gracefully when used for slicing:\n>>> word[4:42]\n'on'\n>>> word[42:]\n''\nPython strings cannot be changed \u2014 they are immutable. Therefore, assigning to an indexed position in the\nstring results in an error:\n>>> word[0] = 'J'\n...\nTypeError: 'str' object does not support item assignment\n>>> word[2:] = 'py'\n...\nTypeError: 'str' object does not support item assignment\nIf you need a di\ufb00erent string, you should create a new one:\n>>> 'J' + word[1:]\n'Jython'\n>>> word[:2] + 'py'\n'Pypy'\nThe built-in function len() returns the length of a string:\n>>> s = 'supercalifragilisticexpialidocious'\n>>> len(s)\n34\nSee also:"
+      ],
+      "retrieved_pages": [
+        75,
+        18,
+        12,
+        81,
+        20
+      ],
+      "expected_pages": [
+        20
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q015",
+      "question": "What does the `while` loop do in the Fibonacci example, and what sequence is printed for values below 10?",
+      "expected_answer": "The loop continues while `a < 10`, printing the current value and then updating the pair to the next Fibonacci values. It prints 0, 1, 1, 2, 3, 5, 8.",
+      "predicted_answer": "Based on the provided context, the `while` loop executes as long as the condition (here: a < 10) remains true. The sequence printed for values below 10 is: 0, 1, 1, 2, 3, 5, 8.",
+      "retrieved_context": [
+        "This example introduces several new features.\n\u2022 The \ufb01rst line contains a multiple assignment: the variables a and b simultaneously get the new values\n0 and 1. On the last line this is used again, demonstrating that the expressions on the right-hand side\nare all evaluated \ufb01rst before any of the assignments take place. The right-hand side expressions are\nevaluated from the left to the right.\n\u2022 The while loop executes as long as the condition (here: a < 10) remains true. In Python, like in C,\nany non-zero integer value is true; zero is false. The condition may also be a string or list value, in\nfact any sequence; anything with a non-zero length is true, empty sequences are false. The test used",
+        "one. This value is called None (it\u2019s a built-in name). Writing the value None is normally suppressed by the\ninterpreter if it would be the only value written. You can see it if you really want to using print():\n>>> fib(0)\n>>> print(fib(0))\nNone\nIt is simple to write a function that returns a list of the numbers of the Fibonacci series, instead of printing\nit:\n>>> def fib2(n): # return Fibonacci series up to n\n... \"\"\"Return a list containing the Fibonacci series up to n.\"\"\"\n... result = []\n... a, b = 0, 1\n... while a < n:\n... result.append(a) # see below\n... a, b = b, a+b\n... return result\n...\n>>> f100 = fib2(100) # call it\n>>> f100 # write the result\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]",
+        ">>> a = ['a', 'b', 'c']\n>>> n = [1, 2, 3]\n>>> x = [a, n]\n>>> x\n[['a', 'b', 'c'], [1, 2, 3]]\n>>> x[0]\n['a', 'b', 'c']\n>>> x[0][1]\n'b'\n3.2 First Steps Towards Programming\nOf course, we can use Python for more complicated tasks than adding two and two together. For instance,\nwe can write an initial sub-sequence of the Fibonacci series as follows:\n>>> # Fibonacci series:\n... # the sum of two elements defines the next\n... a, b = 0, 1\n>>> while a < 10:\n... print(a)\n... a, b = b, a+b\n...\n0\n1\n1\n2\n3\n5\n8\nThis example introduces several new features.\n\u2022 The \ufb01rst line contains a multiple assignment: the variables a and b simultaneously get the new values",
+        "If you do need to iterate over a sequence of numbers, the built-in function range() comes in handy. It\ngenerates arithmetic progressions:\n>>> for i in range(5):\n... print(i)\n...\n0\n1\n2\n3\n4\nThe given end point is never part of the generated sequence; range(10) generates 10 values, the legal indices\nfor items of a sequence of length 10. It is possible to let the range start at another number, or to specify a\ndi\ufb00erent increment (even negative; sometimes this is called the \u2018step\u2019):\nrange(5, 10)\n5, 6, 7, 8, 9\nrange(0, 10, 3)\n0, 3, 6, 9\nrange(-10, -100, -30)\n-10, -40, -70\nTo iterate over the indices of a sequence, you can combine range() and len() as follows:\n>>> a = ['Mary', 'had', 'a', 'little', 'lamb']\n>>> for i in range(len(a)):",
+        "fact any sequence; anything with a non-zero length is true, empty sequences are false. The test used\nin the example is a simple comparison. The standard comparison operators are written the same as in\nC: < (less than), > (greater than), == (equal to), <= (less than or equal to), >= (greater than or equal\nto) and != (not equal to).\n\u2022 The body of the loop is indented: indentation is Python\u2019s way of grouping statements. At the interactive\nprompt, you have to type a tab or space(s) for each indented line. In practice you will prepare more\ncomplicated input for Python with a text editor; all decent text editors have an auto-indent facility.\nWhen a compound statement is entered interactively, it must be followed by a blank line to indicate"
+      ],
+      "retrieved_pages": [
+        22,
+        29,
+        22,
+        26,
+        22
+      ],
+      "expected_pages": [
+        22
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q016",
+      "question": "How does a Python `for` statement iterate over a sequence, according to the tutorial?",
+      "expected_answer": "It iterates over the items of a sequence, such as a list or string, in the order in which they appear.",
+      "predicted_answer": "According to the tutorial, Python\u2019s `for` statement iterates over the items of any sequence (such as a list or string), in the order that they appear in the sequence. Behind the scenes, the for statement calls `iter()` on the container object to create an iterator, which accesses elements in the container one at a time using the `__next__()` method.",
+      "retrieved_context": [
+        "if\u2019, and is useful to avoid excessive indentation. An if \u2026 elif \u2026 elif \u2026 sequence is a substitute for the\nswitch or case statements found in other languages.\n4.2 for Statements\nThe for statement in Python di\ufb00ers a bit from what you may be used to in C or Pascal. Rather than always\niterating over an arithmetic progression of numbers (like in Pascal), or giving the user the ability to de\ufb01ne\nboth the iteration step and halting condition (as C), Python\u2019s for statement iterates over the items of any\nsequence (a list or a string), in the order that they appear in the sequence. For example (no pun intended):\n>>> # Measure some strings:\n... words = ['cat', 'window', 'defenestrate']\n>>> for w in words:\n... print(w, len(w))\n...\ncat 3\nwindow 6",
+        "that implements Sequence semantics.\nIterables can be used in a for loop and in many other places where a sequence is needed (zip(), map(),\n\u2026). When an iterable object is passed as an argument to the built-in function iter(), it returns an\niterator for the object. This iterator is good for one pass over the set of values. When using iterables,\nit is usually not necessary to call iter() or deal with iterator objects yourself. The for statement\ndoes that automatically for you, creating a temporary unnamed variable to hold the iterator for the\nduration of the loop. See also iterator, sequence, and generator.\niterator An object representing a stream of data. Repeated calls to the iterator\u2019s __next__() method",
+        "9.8 Iterators\nBy now you have probably noticed that most container objects can be looped over using a for statement:\nfor element in [1, 2, 3]:\nprint(element)\nfor element in (1, 2, 3):\nprint(element)\nfor key in {'one':1, 'two':2}:\nprint(key)\nfor char in \"123\":\nprint(char)\nfor line in open(\"myfile.txt\"):\nprint(line, end='')\nThis style of access is clear, concise, and convenient. The use of iterators pervades and uni\ufb01es Python.\nBehind the scenes, the for statement calls iter() on the container object. The function returns an iterator\nobject that de\ufb01nes the method __next__() which accesses elements in the container one at a time. When\nthere are no more elements, __next__() raises a StopIteration exception which tells the for loop to",
+        "For example, assume we want to create a list of squares, like:\n>>> squares = []\n>>> for x in range(10):\n... squares.append(x**2)\n...\n>>> squares\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\nNote that this creates (or overwrites) a variable named x that still exists after the loop completes. We can\ncalculate the list of squares without any side e\ufb00ects using:\nsquares = list(map(lambda x: x**2, range(10)))\nor, equivalently:\nsquares = [x**2 for x in range(10)]\nwhich is more concise and readable.\nA list comprehension consists of brackets containing an expression followed by a for clause, then zero or\nmore for or if clauses. The result will be a new list resulting from evaluating the expression in the context",
+        ">>> print(range(10))\nrange(0, 10)\nIn many ways the object returned by range() behaves as if it is a list, but in fact it isn\u2019t. It is an object\nwhich returns the successive items of the desired sequence when you iterate over it, but it doesn\u2019t really\nmake the list, thus saving space.\nWe say such an object is iterable, that is, suitable as a target for functions and constructs that expect\nsomething from which they can obtain successive items until the supply is exhausted. We have seen that\nthe for statement is such an iterator. The function list() is another; it creates lists from iterables:\n>>> list(range(5))\n[0, 1, 2, 3, 4]\nLater we will see more functions that return iterables and take iterables as argument."
+      ],
+      "retrieved_pages": [
+        25,
+        125,
+        85,
+        39,
+        27
+      ],
+      "expected_pages": [
+        25
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q017",
+      "question": "What values are produced by `range(5)` in the tutorial's example?",
+      "expected_answer": "It produces the values 0, 1, 2, 3, and 4; the end point 5 is not included.",
+      "predicted_answer": "0, 1, 2, 3, 4",
+      "retrieved_context": [
+        "If you do need to iterate over a sequence of numbers, the built-in function range() comes in handy. It\ngenerates arithmetic progressions:\n>>> for i in range(5):\n... print(i)\n...\n0\n1\n2\n3\n4\nThe given end point is never part of the generated sequence; range(10) generates 10 values, the legal indices\nfor items of a sequence of length 10. It is possible to let the range start at another number, or to specify a\ndi\ufb00erent increment (even negative; sometimes this is called the \u2018step\u2019):\nrange(5, 10)\n5, 6, 7, 8, 9\nrange(0, 10, 3)\n0, 3, 6, 9\nrange(-10, -100, -30)\n-10, -40, -70\nTo iterate over the indices of a sequence, you can combine range() and len() as follows:\n>>> a = ['Mary', 'had', 'a', 'little', 'lamb']\n>>> for i in range(len(a)):",
+        ">>> import random\n>>> random.choice(['apple', 'pear', 'banana'])\n'apple'\n>>> random.sample(range(100), 10) # sampling without replacement\n[30, 83, 16, 4, 8, 81, 41, 50, 18, 33]\n>>> random.random() # random float\n0.17970987693706186\n>>> random.randrange(6) # random integer chosen from range(6)\n4\nThe statistics module calculates basic statistical properties (the mean, median, variance, etc.) of numeric\ndata:\n>>> import statistics\n>>> data = [2.75, 1.75, 1.25, 0.25, 0.5, 1.25, 3.5]\n>>> statistics.mean(data)\n1.6071428571428572\n>>> statistics.median(data)\n1.25\n>>> statistics.variance(data)\n1.3720238095238095\nThe SciPy project <https://scipy.org> has many other modules for numerical computations.\n10.7 Internet Access",
+        "Examples:\n>>> sum(i*i for i in range(10)) # sum of squares\n285\n>>> xvec = [10, 20, 30]\n>>> yvec = [7, 5, 3]\n>>> sum(x*y for x,y in zip(xvec, yvec)) # dot product\n260\n>>> from math import pi, sin\n>>> sine_table = {x: sin(x*pi/180) for x in range(0, 91)}\n>>> unique_words = set(word for line in page for word in line.split())\n>>> valedictorian = max((student.gpa, student.name) for student in graduates)\n>>> data = 'golf'\n>>> list(data[i] for i in range(len(data)-1, -1, -1))\n['f', 'l', 'o', 'g']\n9.10. Generator Expressions 81",
+        ">>> a = ['Mary', 'had', 'a', 'little', 'lamb']\n>>> for i in range(len(a)):\n... print(i, a[i])\n...\n0 Mary\n1 had\n2 a\n3 little\n4 lamb\nIn most such cases, however, it is convenient to use the enumerate() function, see Looping Techniques.\nA strange thing happens if you just print a range:\n20 Chapter 4. More Control Flow Tools",
+        "example shows that generators can be trivially easy to create:\ndef reverse(data):\nfor index in range(len(data)-1, -1, -1):\nyield data[index]\n80 Chapter 9. Classes"
+      ],
+      "retrieved_pages": [
+        26,
+        91,
+        87,
+        26,
+        86
+      ],
+      "expected_pages": [
+        26
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q018",
+      "question": "What is the purpose of the `pass` statement?",
+      "expected_answer": "The `pass` statement does nothing. It can be used where a statement is syntactically required but no action is needed, such as a placeholder while developing code.",
+      "predicted_answer": "Based on the provided context, the purpose of the `pass` statement is to **do nothing** when a statement is required syntactically but the program requires no action. It can also be used as a placeholder in functions or conditional bodies to keep thinking at an abstract level during new code development, such as creating minimal classes or implementing a busy-wait loop.",
+      "retrieved_context": [
+        "(continued from previous page)\nFound a number 3\nFound an even number 4\nFound a number 5\nFound an even number 6\nFound a number 7\nFound an even number 8\nFound a number 9\n4.5 pass Statements\nThe pass statement does nothing. It can be used when a statement is required syntactically but the program\nrequires no action. For example:\n>>> while True:\n... pass # Busy-wait for keyboard interrupt (Ctrl+C)\n...\nThis is commonly used for creating minimal classes:\n>>> class MyEmptyClass:\n... pass\n...\nAnother place pass can be used is as a place-holder for a function or conditional body when you are working\non new code, allowing you to keep thinking at a more abstract level. The pass is silently ignored:\n>>> def initlog(*args):",
+        "on new code, allowing you to keep thinking at a more abstract level. The pass is silently ignored:\n>>> def initlog(*args):\n... pass # Remember to implement this!\n...\n4.6 De\ufb01ning Functions\nWe can create a function that writes the Fibonacci series to an arbitrary boundary:\n>>> def fib(n): # write Fibonacci series up to n\n... \"\"\"Print a Fibonacci series up to n.\"\"\"\n... a, b = 0, 1\n... while a < n:\n... print(a, end=' ')\n... a, b = b, a+b\n... print()\n...\n>>> # Now call the function we just defined:\n... fib(2000)\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597\nThe keyword def introduces a function de\ufb01nition. It must be followed by the function name and the",
+        "\u2022 giving one of the optional arguments: ask_ok('OK to overwrite the file?', 2)\n\u2022 or even giving all arguments: ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or\nno!')\nThis example also introduces the in keyword. This tests whether or not a sequence contains a certain value.\nThe default values are evaluated at the point of function de\ufb01nition in the de\ufb01ning scope, so that\ni = 5\ndef f(arg=i):\nprint(arg)\ni = 6\nf()\nwill print 5.\nImportant warning: The default value is evaluated only once. This makes a di\ufb00erence when the default is\na mutable object such as a list, dictionary, or instances of most classes. For example, the following function\naccumulates the arguments passed to it on subsequent calls:",
+        "has a possibly surprising e\ufb00ect on the semantics of Python code involving mutable objects such as lists,\ndictionaries, and most other types. This is usually used to the bene\ufb01t of the program, since aliases behave\nlike pointers in some respects. For example, passing an object is cheap since only a pointer is passed by the\nimplementation; and if a function modi\ufb01es an object passed as an argument, the caller will see the change\n\u2014 this eliminates the need for two di\ufb00erent argument passing mechanisms as in Pascal.\n9.2 Python Scopes and Namespaces\nBefore introducing classes, I \ufb01rst have to tell you something about Python\u2019s scope rules. Class de\ufb01nitions",
+        "for line in open(\"myfile.txt\"):\nprint(line, end=\"\")\nThe problem with this code is that it leaves the \ufb01le open for an indeterminate amount of time after this part\nof the code has \ufb01nished executing. This is not an issue in simple scripts, but can be a problem for larger\napplications. The with statement allows objects like \ufb01les to be used in a way that ensures they are always\ncleaned up promptly and correctly.\nwith open(\"myfile.txt\") as f:\nfor line in f:\nprint(line, end=\"\")\nAfter the statement is executed, the \ufb01le f is always closed, even if a problem was encountered while pro-\ncessing the lines. Objects which, like \ufb01les, provide prede\ufb01ned clean-up actions will indicate this in their\ndocumentation.\n8.7. Prede\ufb01ned Clean-up Actions 67"
+      ],
+      "retrieved_pages": [
+        28,
+        28,
+        30,
+        75,
+        73
+      ],
+      "expected_pages": [
+        28
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q019",
+      "question": "What is the current price of Bitcoin?",
+      "expected_answer": "",
+      "predicted_answer": "I don't know based on the provided document.",
+      "retrieved_context": [
+        ">>> tax = 12.5 / 100\n>>> price = 100.50\n>>> price * tax\n12.5625\n>>> price + _\n113.0625\n>>> round(_, 2)\n113.06\nThis variable should be treated as read-only by the user. Don\u2019t explicitly assign a value to it \u2014 you\nwould create an independent local variable with the same name masking the built-in variable with its magic\nbehavior.\n1 Since ** has higher precedence than -, -3**2 will be interpreted as -(3**2) and thus result in -9. To avoid this and get\n9, you can use (-3)**2.\n10 Chapter 3. An Informal Introduction to Python",
+        "Stop at any \ufb01nite number of bits, and you get an approximation. On most machines today, \ufb02oats are\napproximated using a binary fraction with the numerator using the \ufb01rst 53 bits starting with the most\nsigni\ufb01cant bit and with the denominator as a power of two. In the case of 1/10, the binary fraction is\n3602879701896397 / 2 ** 55 which is close to but not exactly equal to the true value of 1/10.\nMany users are not aware of the approximation because of the way values are displayed. Python only prints\na decimal approximation to the true decimal value of the binary approximation stored by the machine. On\nmost machines, if Python were to print the true decimal value of the binary approximation stored for 0.1, it\nwould have to display\n105",
+        "* \"This product includes software written by Tim Hudson (tjh@cryptsoft.com)\"\n*\n* THIS SOFTWARE IS PROVIDED BY ERIC YOUNG ``AS IS'' AND\n* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n* IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n* ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE\n* FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\n* DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS\n* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)\n* HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT\n* LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY",
+        "3602879701896397 / 2 ** 55. Since all of these decimal values share the same approximation,\nany one of them could be displayed while still preserving the invariant eval(repr(x)) == x.\nHistorically, the Python prompt and built-in repr() function would choose the one with 17 signi\ufb01cant\ndigits, 0.10000000000000001. Starting with Python 3.1, Python (on most systems) is now able to choose\nthe shortest of these and simply display 0.1.\nNote that this is in the very nature of binary \ufb02oating-point: this is not a bug in Python, and it is not a\nbug in your code either. You\u2019ll see the same kind of thing in all languages that support your hardware\u2019s",
+        "For example, calculating a 5% tax on a 70 cent phone charge gives di\ufb00erent results in decimal \ufb02oating point\nand binary \ufb02oating point. The di\ufb00erence becomes signi\ufb01cant if the results are rounded to the nearest cent:\n>>> from decimal import *\n>>> round(Decimal('0.70') * Decimal('1.05'), 2)\nDecimal('0.74')\n>>> round(.70 * 1.05, 2)\n0.73\n94 Chapter 11. Brief Tour of the Standard Library \u2014 Part II"
+      ],
+      "retrieved_pages": [
+        16,
+        111,
+        147,
+        112,
+        100
+      ],
+      "expected_pages": [],
+      "answerable": false
+    },
+    {
+      "id": "Q020",
+      "question": "Which JavaScript frontend framework does the document recommend for building web applications?",
+      "expected_answer": "",
+      "predicted_answer": "I don't know based on the provided document.",
+      "retrieved_context": [
+        "INDEX\nSymbols\n*\nstatement, 26\n**\nstatement, 27\n-> (return annotation assignment), 28\n..., 113\n__all__, 50\n__future__, 117\n__slots__, 123\n>>>, 113\n2to3, 113\nA\nabstract base class, 113\nannotation, 113\nannotations\nfunction, 28\nargument, 113\nasynchronous context manager, 114\nasynchronous generator, 114\nasynchronous generator iterator, 114\nasynchronous iterable, 114\nasynchronous iterator, 114\nattribute, 114\nawaitable, 114\nB\nBDFL, 114\nbinary \ufb01le, 114\nbuilt-in function\nhelp, 83\nopen, 57\nbuiltins\nmodule, 47\nbytecode, 115\nbytes-like object, 114\nC\nC-contiguous, 115\nclass, 115\nclass variable, 115\ncoding\nstyle, 29\ncoercion, 115\ncomplex number, 115\ncontext manager, 115\ncontiguous, 115\ncoroutine, 115\ncoroutine function, 115\nCPython, 115\nD\ndecorator, 115",
+        "based message documents. Unlike smtplib and poplib which actually send and receive messages, the\nemail package has a complete toolset for building or decoding complex message structures (including\nattachments) and for implementing internet encoding and header protocols.\n\u2022 The json package provides robust support for parsing this popular data interchange format. The csv\nmodule supports direct reading and writing of \ufb01les in Comma-Separated Value format, commonly sup-\nported by databases and spreadsheets. XML processing is supported by the xml.etree.ElementTree,\nxml.dom and xml.sax packages. Together, these modules and packages greatly simplify data inter-\nchange between Python applications and other tools.\n10.11. Quality Control 87",
+        "function annotation, 117\nG\ngarbage collection, 117\ngenerator, 117, 117\ngenerator expression, 117, 117\ngenerator iterator, 117\ngeneric function, 118\nGIL, 118\nglobal interpreter lock, 118\nH\nhash-based pyc, 118\nhashable, 118\nhelp\nbuilt-in function, 83\nI\nIDLE, 118\nimmutable, 118\nimport path, 118\nimporter, 118\nimporting, 118\ninteractive, 118\ninterpreted, 118\ninterpreter shutdown, 119\niterable, 119\niterator, 119\nJ\njson\nmodule, 59\nK\nkey function, 119\nkeyword argument, 119\nL\nlambda, 119\nLBYL, 119\nlist, 120\nlist comprehension, 120\nloader, 120\nM\nmapping, 120\nmeta path \ufb01nder, 120\nmetaclass, 120\nmethod, 120\nobject, 73\nmethod resolution order, 120\nmodule, 120\nbuiltins, 47\njson, 59\nsearch path, 45\nsys, 46\nmodule spec, 120\nMRO, 120\nmutable, 120\nN",
+        "CHAPTER\nELEVEN\nBRIEF TOUR OF THE STANDARD LIBRARY \u2014 PART II\nThis second tour covers more advanced modules that support professional programming needs. These mod-\nules rarely occur in small scripts.\n11.1 Output Formatting\nThe reprlib module provides a version of repr() customized for abbreviated displays of large or deeply\nnested containers:\n>>> import reprlib\n>>> reprlib.repr(set('supercalifragilisticexpialidocious'))\n\"{'a', 'c', 'd', 'e', 'f', 'g', ...}\"\nThe pprint module o\ufb00ers more sophisticated control over printing both built-in and user de\ufb01ned objects in\na way that is readable by the interpreter. When the result is longer than one line, the \u201cpretty printer\u201d adds\nline breaks and indentation to more clearly reveal data structure:",
+        "11.2 Templating . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90\n11.3 Working with Binary Data Record Layouts . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91\n11.4 Multi-threading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91\n11.5 Logging . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 92\n11.6 Weak References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93\n11.7 Tools for Working with Lists . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93"
+      ],
+      "retrieved_pages": [
+        153,
+        93,
+        154,
+        95,
+        4
+      ],
+      "expected_pages": [],
+      "answerable": false
+    }
+  ]
+}
