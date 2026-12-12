@@ -1,0 +1,15 @@
+[
+  {
+    "id": "Q001",
+    "question": "What is the title and release version of the document?",
+    "scores": {
+      "FaithfulnessMetric": 1.0
+    },
+    "reasons": {
+      "FaithfulnessMetric": "The score is 1.00 because the actual output was perfectly aligned with the retrieval context, confirmed by an empty contradiction list."
+    },
+    "timings_seconds": {
+      "FaithfulnessMetric": 4147.33
+    }
+  }
+]

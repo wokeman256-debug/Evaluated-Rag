@@ -1,0 +1,27 @@
+{
+  "aggregate": {
+    "FaithfulnessMetric": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "count": 1
+    }
+  },
+  "config": {
+    "run_date": "2026-12-06T19:05:59.315414",
+    "judge_model": "qwen3.5:4b",
+    "ollama_base_url": "http://localhost:11434",
+    "metrics": [
+      "FaithfulnessMetric"
+    ],
+    "mode": "faithfulness_only",
+    "num_questions": 1,
+    "threshold": 0.5,
+    "timeouts": {
+      "per_attempt_override_seconds": 300,
+      "per_task_override_seconds": 600,
+      "max_concurrent": 1
+    },
+    "total_runtime_seconds": 4147.33
+  }
+}

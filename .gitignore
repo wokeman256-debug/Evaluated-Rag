@@ -4,3 +4,4 @@ __pycache__/
 tests/data/
 .env
 .DS_Store
+chroma_db_backup_*/
