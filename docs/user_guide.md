@@ -50,9 +50,49 @@ source .venv/bin/activate
 
 5. Install Dependencies
 
-Install the required Python packages:
+After activating your virtual environment, install the project's pinned dependencies:
 
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+
+The repository maintains two dependency files:
+
+- "requirements.in": Lists the 10 direct dependencies and their compatible pinned versions.
+- "requirements.txt": Contains the fully resolved dependency lock file for reproducible installations.
+
+Always use "requirements.txt" when setting up the project.
+
+macOS Security Popup
+
+On macOS Tahoe 26.4 or later, pasting the literal string "click==8.3.3" directly into Terminal may trigger a false-positive "Malware Detected, Paste Blocked" warning.
+
+This is a security-advisory signature match, not evidence that the repository contains malware.
+
+Install dependencies through the requirements file instead of manually pasting the version pin into Terminal.
+
+Clean Virtual Environment Fallback
+
+If dependency resolution fails with "ResolutionTooDeepError", try creating a clean environment on macOS or Linux:
+
+python -m venv /tmp/clean
+source /tmp/clean/bin/activate
+
+python -m pip install --upgrade pip
+
+python -m pip install \
+  pypdf \
+  sentence-transformers \
+  chromadb \
+  ollama \
+  streamlit \
+  "deepeval==4.3.7" \
+  langchain-text-splitters \
+  "click==8.3.3" \
+  "huggingface-hub==1.16.1" \
+  "transformers==5.13.1"
+
+python -m pip freeze > requirements.txt
+
+This generates a pinned dependency snapshot from the clean environment. Verify the resulting file before committing it.
 
 6. Configure Ollama
 
