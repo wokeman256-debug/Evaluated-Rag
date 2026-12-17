@@ -1,12 +1,22 @@
 Evaluated RAG System — User Guide
 
-This guide explains how to install, configure, and run the Evaluated RAG System locally.
+This guide explains how to install, configure, run, and troubleshoot the Evaluated RAG System locally.
 
 1. Project Overview
 
-The Evaluated RAG System is a local Retrieval-Augmented Generation (RAG) application that allows users to ask questions about a PDF document.
+The Evaluated RAG System is an open-source, local-first Retrieval-Augmented Generation (RAG) application that answers questions about PDF documents.
 
-It retrieves relevant document chunks and uses a locally running language model to generate answers grounded in the retrieved context.
+It retrieves relevant document chunks using semantic search and uses a locally running language model to generate answers grounded in the retrieved context.
+
+The project focuses on:
+
+- PDF text extraction and page-aware chunking.
+- Semantic search using local embeddings.
+- Persistent vector storage.
+- Context-grounded answer generation.
+- Source-page references.
+- Retrieval evaluation and experiment comparison.
+- Local execution without paid API keys.
 
 2. Prerequisites
 
@@ -16,14 +26,20 @@ Before starting, make sure you have:
 - Git.
 - Ollama installed and running.
 - Sufficient disk space for the embedding model, language model, and vector database.
+- An internet connection for the initial installation and model downloads.
 
-The project uses:
+Technology Stack
 
-- BAAI/bge-small-en-v1.5 for embeddings.
-- ChromaDB for vector storage.
-- Ollama with qwen3.5:4b for answer generation.
-- Streamlit for the user interface.
-- PyPDF for PDF text extraction.
+Component| Technology
+Programming language| Python
+PDF extraction| PyPDF
+Text chunking| LangChain Text Splitters
+Embedding model| BAAI/bge-small-en-v1.5
+Vector database| ChromaDB
+Local LLM runtime| Ollama
+Generation model| qwen3.5:4b
+User interface| Streamlit
+Evaluation framework| DeepEval
 
 3. Clone the Repository
 
@@ -34,11 +50,13 @@ cd Evaluated-Rag
 
 4. Create a Virtual Environment
 
-Create an isolated Python environment:
+Creating a virtual environment keeps project dependencies isolated from other Python projects.
+
+Run:
 
 python -m venv .venv
 
-Activate it.
+Activate the environment.
 
 Windows:
 
@@ -48,35 +66,53 @@ macOS / Linux:
 
 source .venv/bin/activate
 
+After activation, use the Python and pip commands from this environment.
+
 5. Install Dependencies
 
-After activating your virtual environment, install the project's pinned dependencies:
+Upgrade pip:
+
+python -m pip install --upgrade pip
+
+Install the project's pinned dependencies:
 
 python -m pip install -r requirements.txt
 
+Dependency Files
+
 The repository maintains two dependency files:
 
-- "requirements.in": Lists the 10 direct dependencies and their compatible pinned versions.
-- "requirements.txt": Contains the fully resolved dependency lock file for reproducible installations.
+- "requirements.in" — Lists the 10 direct dependencies and compatible pinned versions.
+- "requirements.txt" — Contains the resolved dependency lock file for reproducible installations.
 
-Always use "requirements.txt" when setting up the project.
+Always use "requirements.txt" for the standard project installation.
+
+Do not manually replace the lock file with an unreviewed dependency snapshot.
 
 macOS Security Popup
 
 On macOS Tahoe 26.4 or later, pasting the literal string "click==8.3.3" directly into Terminal may trigger a false-positive "Malware Detected, Paste Blocked" warning.
 
-This is a security-advisory signature match, not evidence that the repository contains malware.
+This warning is associated with a security-advisory signature match. It is not, by itself, evidence that the repository contains malware.
 
-Install dependencies through the requirements file instead of manually pasting the version pin into Terminal.
+Install dependencies through the requirements file rather than manually pasting individual version pins into Terminal.
 
 Clean Virtual Environment Fallback
 
-If dependency resolution fails with "ResolutionTooDeepError", try creating a clean environment on macOS or Linux:
+If dependency resolution fails with "ResolutionTooDeepError", a clean environment can help isolate the installation problem.
+
+This fallback is intended for macOS and Linux.
+
+Create and activate a separate environment:
 
 python -m venv /tmp/clean
 source /tmp/clean/bin/activate
 
+Upgrade pip:
+
 python -m pip install --upgrade pip
+
+Install the project's direct dependencies and compatibility pins:
 
 python -m pip install \
   pypdf \
@@ -90,35 +126,47 @@ python -m pip install \
   "huggingface-hub==1.16.1" \
   "transformers==5.13.1"
 
-python -m pip freeze > requirements.txt
+If installation succeeds, generate a separate dependency snapshot for inspection:
 
-This generates a pinned dependency snapshot from the clean environment. Verify the resulting file before committing it.
+python -m pip freeze > /tmp/clean-requirements.txt
+
+Review the generated file and verify dependency compatibility before proposing any changes to the repository's "requirements.in" or "requirements.txt".
+
+Important: Do not overwrite the repository's existing "requirements.txt" directly with this fallback snapshot. A clean environment snapshot may contain additional transitive packages or different versions.
 
 6. Configure Ollama
 
-Install Ollama from:
+Download and install Ollama from:
 
 https://ollama.com/
 
-Make sure Ollama is running.
+Make sure the Ollama service is running.
 
 Download the configured language model:
 
 ollama pull qwen3.5:4b
 
-The application uses this local model to generate answers from retrieved document context.
+Verify that the model is available:
+
+ollama list
+
+The application uses this locally running model to generate answers from retrieved document context.
+
+No paid API key is required for the configured local generation workflow.
 
 7. Prepare the PDF Document
 
-The current project uses:
+The current project uses the following predefined PDF:
 
 tests/data/Python_tutorial.pdf
 
-Make sure the PDF exists at this exact location before running the ingestion pipeline.
+Make sure the file exists at this exact location before running the ingestion pipeline.
 
-The current implementation is configured for this document. The Streamlit interface does not currently provide PDF upload functionality.
+Current implementation limitation: The Streamlit interface does not currently provide PDF upload functionality. The application is configured around the predefined PDF document.
 
 8. Run the PDF Ingestion Pipeline
+
+The project uses separate scripts for document ingestion and vector database creation.
 
 Step 1: Extract and Chunk the PDF
 
@@ -126,7 +174,7 @@ Run:
 
 python ingest.py
 
-This script:
+The ingestion script:
 
 - Loads the PDF using PyPDF.
 - Extracts text page by page.
@@ -134,7 +182,7 @@ This script:
 - Splits extracted text into chunks.
 - Preserves source and page metadata.
 
-Current chunking configuration:
+Current Chunking Configuration
 
 Setting| Value
 Chunk size| 750
@@ -147,14 +195,14 @@ Run:
 
 python build_db.py
 
-This script:
+The database-building pipeline:
 
-- Loads and chunks the PDF.
+- Loads and processes the PDF.
 - Generates embeddings using "BAAI/bge-small-en-v1.5".
 - Normalizes embeddings.
 - Stores document chunks and metadata in ChromaDB.
 
-Database configuration:
+Database Configuration
 
 Setting| Value
 Vector database| ChromaDB
@@ -164,40 +212,54 @@ Embedding model| "BAAI/bge-small-en-v1.5"
 
 The database is persistent and is reused by the retrieval pipeline.
 
-Expected reference output: The verified rebuild of the supplied PDF produced 154 pages and 565 chunks. Actual output may vary if the source PDF changes.
+Reference output: A verified rebuild of the supplied PDF produced 154 pages and 565 chunks. Actual output may differ if the source PDF or processing configuration changes.
 
 9. Launch the Streamlit Application
 
-After successfully building the database, run:
+After successfully building the vector database, run:
 
 streamlit run app.py
 
-Streamlit will provide a local URL in the terminal. Open that URL in your browser.
+Streamlit will display a local URL in the terminal.
+
+Open that URL in your browser to access the application.
+
+Keep the terminal and Ollama service running while using the application.
 
 10. Using the Application
 
-1. Open the Evaluated RAG System interface.
+1. Open the Evaluated RAG System interface in your browser.
 2. Enter a question about the Python Tutorial document.
 3. Wait while the system retrieves relevant document chunks.
 4. Read the generated answer.
-5. Expand the View Sources section to inspect the retrieved source page numbers.
+5. Expand the View Sources section to inspect retrieved source-page references.
 
 The application maintains conversation messages using Streamlit session state.
 
 If the answer is not available in the retrieved context, the generation prompt instructs the model to respond:
 
-"I don't know based on the provided document."
+«I don't know based on the provided document.»
+
+This is a prompt-based abstention instruction. It should not be interpreted as a guarantee that the model will always abstain correctly.
 
 11. Retrieval Configuration
 
-The current retrieval configuration uses:
+The reported recommended retrieval configuration is:
 
-- Embedding model: "BAAI/bge-small-en-v1.5".
-- Query instruction prefix: "Represent this sentence for searching relevant passages: "
-- Embedding normalization: enabled.
-- Default retrieval count: top 5 in the answer-generation pipeline.
+Setting| Configuration
+Embedding model| "BAAI/bge-small-en-v1.5"
+Chunk size| 750
+Chunk overlap| 150
+Footer stripping| Enabled
+Query instruction prefix| "Represent this sentence for searching relevant passages: "
+Embedding normalization| Enabled
+Default retrieval count| Top 5
+Vector database| ChromaDB
+Collection| "experiment_c"
 
-The same embedding model and compatible configuration must be used when building and querying the vector database.
+The same embedding model and compatible preprocessing configuration must be used when building and querying the vector database.
+
+Changing the embedding model or chunking configuration requires rebuilding the vector database before testing retrieval again.
 
 12. Evaluation
 
@@ -205,71 +267,133 @@ The project includes a 20-question evaluation dataset:
 
 tests/evaluation_dataset.json
 
-It contains:
+The dataset contains:
 
 - 18 answerable questions.
 - 2 unanswerable questions.
 
-The verified Experiment C retrieval result after a fresh database rebuild was:
+Experiment C — Reported Retrieval Result
+
+The reported Experiment C result after a fresh database rebuild was:
 
 Metric| Result
-Hit@5| 18/18
-Retrieval success| 100%
+Successful retrievals at Hit@5| 18/18
+Hit@5 retrieval success| 100%
 
-Hit@5 measures whether expected evidence appears within the five retrieved results. It does not mean that generated answers are 100% accurate.
+Hit@5 measures whether the expected evidence appears among the five retrieved results.
 
-Evaluation reports and experiment results are stored in:
+It does not establish that generated answers are always correct, faithful, or fully supported by the retrieved context.
+
+Evaluation Reports
+
+Experiment configurations and results are stored in:
 
 experiments/
 
-DeepEval integration is under development. Its local Ollama judge has demonstrated very slow execution in the initial Faithfulness smoke test, so full evaluation metrics should not yet be considered a completed benchmark.
+The repository contains retrieval experiment results and evaluation-related output files.
+
+DeepEval Integration
+
+A separate "deepeval_runner.py" is included for metric-based evaluation experiments.
+
+The initial Stage 1 Faithfulness smoke test reported:
+
+- Question: Q001.
+- Metric: Faithfulness.
+- Score: 1.000.
+- Execution time: Approximately 69 minutes using the local "qwen3.5:4b" judge.
+
+This demonstrates that the initial evaluation pipeline executed, but the runtime is a significant performance limitation.
+
+Full DeepEval evaluation across all questions and metrics should not yet be considered a completed benchmark.
+
+Refer to:
+
+docs/evaluation_plan.md
+
+for the intended evaluation methodology and planned metrics.
 
 13. Troubleshooting
 
-PDF file not found
+PDF File Not Found
 
-Check that the file exists at:
+Check that the PDF exists at:
 
 tests/data/Python_tutorial.pdf
 
-Ollama connection error
+Also verify that you are running commands from the repository's root directory.
+
+Ollama Connection Error
 
 - Make sure Ollama is installed.
 - Make sure the Ollama service is running.
-- Confirm the configured model is available:
+- Check that the configured model is available:
 
 ollama list
 
-Model not found
+Model Not Found
 
 Download the configured model:
 
 ollama pull qwen3.5:4b
 
-Missing Python dependencies
+Missing Python Dependencies
 
-Activate the virtual environment and run:
+Activate the project's virtual environment and run:
 
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
-Retrieval or collection errors
+Dependency Resolution Error
 
-Make sure "build_db.py" has completed successfully before launching the application.
+If installation fails with "ResolutionTooDeepError", refer to the Clean Virtual Environment Fallback in Section 5.
 
-The database-building and retrieval modules must use the same embedding model and collection configuration.
+Retrieval or Collection Errors
 
-14. Important Notes
+- Make sure "build_db.py" completed successfully.
+- Confirm that the ChromaDB storage directory exists.
+- Check that the database-building and retrieval modules use the same embedding model and collection configuration.
+- Rebuild the database if the embedding model or document-processing configuration has changed.
 
-- This project currently uses a predefined PDF document.
+Slow Answer Generation
+
+Answer-generation speed depends on available hardware, model size, and the number of retrieved chunks.
+
+The local "qwen3.5:4b" model may respond slowly on systems with limited memory or processing resources.
+
+14. Important Notes and Limitations
+
+- The current implementation uses a predefined PDF document.
 - PDF upload through the Streamlit interface is not implemented.
-- The application runs with locally configured models.
+- The configured workflow uses locally running models.
 - Retrieval performance and answer-generation quality are separate evaluation concerns.
-- DeepEval judge performance may be limited by local hardware and model inference speed.
+- Hit@5 measures retrieval coverage, not answer correctness.
+- The current retrieval benchmark uses a small, document-specific dataset.
+- DeepEval judge execution may be extremely slow on limited hardware.
+- LLM-as-a-judge scores require careful interpretation and human review.
+- Retrieved source pages do not independently prove that every generated claim is supported.
+- Broader testing across multiple PDFs and document types is still required.
 
-15. Project Repository
+For more details, see:
+
+docs/known_limitations.md
+
+15. Project Documentation
+
+Additional project documentation is available in the "docs/" directory:
+
+Document| Purpose
+"docs/user_guide.md"| Installation, setup, ingestion, and application usage
+"docs/demo_script.md"| Step-by-step project demonstration
+"docs/known_limitations.md"| Current limitations and known issues
+"docs/evaluation_plan.md"| Evaluation methodology and planned metrics
+"docs/phase08_analysis.md"| Retrieval experiments, comparisons, and findings
+
+16. Project Repository
 
 GitHub:
 
 https://github.com/wokeman256-debug/Evaluated-Rag
 
-For issues, improvements, and contributions, use the repository's GitHub Issues and Pull Requests.
+For bug reports, improvements, and contributions, use the repository's GitHub Issues and Pull Requests.
+
+When contributing, keep changes reproducible, document configuration changes, preserve evaluation dataset consistency, and include relevant experiment results where appropriate.
