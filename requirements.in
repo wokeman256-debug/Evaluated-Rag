@@ -1,0 +1,10 @@
+pypdf
+sentence-transformers
+chromadb
+ollama
+streamlit
+deepeval==4.3.7
+langchain-text-splitters
+click==8.3.3
+huggingface-hub==1.16.1
+transformers==5.13.1
